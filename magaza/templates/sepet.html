@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block sekme %}Sepet{% endblock %}
+{% block baslik %}Sepetiniz{% endblock %}
+{% block not %}2 kitap{% endblock %}
+{% block icerik %}
+<section class="sepet">
+  <div class="sepet-liste">
+    {% for kitap in sepet.kitaplar %}
+    <div class="sepet-satiri">
+      <img class="gorsel" src="{{ gorsel(kitap.kapak) }}" alt="{{ kitap.ad }} kapağı" width="72" height="102">
+      <div class="sepet-ad">
+        <h2>{{ kitap.ad }}</h2>
+        <p class="yazar">{{ kitap.yazar }} · 1 adet</p>
+      </div>
+      <p class="fiyat">{{ kitap.fiyat }}</p>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="sepet-toplam">
+    <p class="kargo">Kargo: Kadıköy içi ücretsiz</p>
+    <p class="toplam">Toplam <span class="fiyat">{{ sepet.toplam }}</span></p>
+    <a class="ana-buton" href="/sepet">Ödemeye geç</a>
+  </div>
+</section>
+{% endblock %}

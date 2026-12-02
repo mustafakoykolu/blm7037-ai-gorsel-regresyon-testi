@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block sekme %}Kitaplar{% endblock %}
+{% block baslik %}Kitaplar{% endblock %}
+{% block not %}Rafta 6 kitap var{% endblock %}
+{% block icerik %}
+<section class="izgara">
+  {% for kitap in kitaplar %}
+  <article class="kart">
+    <img class="gorsel" src="{{ gorsel(kitap.kapak) }}" alt="{{ kitap.ad }} kapağı" width="112" height="158">
+    <div class="kart-metin">
+      <h2><a href="/urun/{{ kitap.no }}">{{ kitap.ad }}</a></h2>
+      <p class="yazar">{{ kitap.yazar }}</p>
+      <p class="fiyat">{{ kitap.fiyat }}</p>
+      <a class="ana-buton" href="/sepet">Sepete ekle</a>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}
