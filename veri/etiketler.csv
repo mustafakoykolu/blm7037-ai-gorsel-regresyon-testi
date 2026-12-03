@@ -1,0 +1,65 @@
+sayfa,bozulma,etiket,gerekce
+anasayfa,buton_yok,hata,Kullanıcı ana işlemi yapamaz
+anasayfa,menu_yok,hata,"Gezinme kaybolur, sayfa yukarı kayar"
+anasayfa,metin_tasmasi,hata,"Başlık kutusundan taşar, yanındakiyle çakışır"
+anasayfa,ust_uste_binme,hata,Buton metnin üstüne biner
+anasayfa,gorsel_kirik,hata,Kırık görsel simgesi görünür
+anasayfa,fiyat_okunmaz,hata,Fiyat arka planla neredeyse aynı renkte
+anasayfa,duzen_bozuk,hata,İçerik dar bir sütuna sıkışır
+anasayfa,baslik_kesik,hata,Başlığın üst yarısı kesilir
+anasayfa,renk_tonu,kozmetik,Butonun rengi hafifçe değişir
+anasayfa,kayma_1px,kozmetik,"Göz fark etmez, pikseller değişir"
+anasayfa,kose_yuvarlama,kozmetik,Köşeler biraz daha yuvarlak
+anasayfa,golge,kozmetik,Hafif gölge
+anasayfa,harf_araligi,kozmetik,Metinler hafif genişler
+anasayfa,kalin_baslik,kozmetik,Başlık biraz kalınlaşır
+anasayfa,dolgu,kozmetik,Buton birkaç piksel büyür
+anasayfa,arka_plan_tonu,kozmetik,Arka plan tonu hafifçe değişir
+urunler,buton_yok,hata,Kullanıcı ana işlemi yapamaz
+urunler,menu_yok,hata,"Gezinme kaybolur, sayfa yukarı kayar"
+urunler,metin_tasmasi,hata,"Başlık kutusundan taşar, yanındakiyle çakışır"
+urunler,ust_uste_binme,hata,Buton metnin üstüne biner
+urunler,gorsel_kirik,hata,Kırık görsel simgesi görünür
+urunler,fiyat_okunmaz,hata,Fiyat arka planla neredeyse aynı renkte
+urunler,duzen_bozuk,hata,İçerik dar bir sütuna sıkışır
+urunler,baslik_kesik,hata,Başlığın üst yarısı kesilir
+urunler,renk_tonu,kozmetik,Butonun rengi hafifçe değişir
+urunler,kayma_1px,kozmetik,"Göz fark etmez, pikseller değişir"
+urunler,kose_yuvarlama,kozmetik,Köşeler biraz daha yuvarlak
+urunler,golge,kozmetik,Hafif gölge
+urunler,harf_araligi,kozmetik,Metinler hafif genişler
+urunler,kalin_baslik,kozmetik,Başlık biraz kalınlaşır
+urunler,dolgu,kozmetik,Buton birkaç piksel büyür
+urunler,arka_plan_tonu,kozmetik,Arka plan tonu hafifçe değişir
+urun,buton_yok,hata,Kullanıcı ana işlemi yapamaz
+urun,menu_yok,hata,"Gezinme kaybolur, sayfa yukarı kayar"
+urun,metin_tasmasi,hata,"Başlık kutusundan taşar, yanındakiyle çakışır"
+urun,ust_uste_binme,hata,Buton metnin üstüne biner
+urun,gorsel_kirik,hata,Kırık görsel simgesi görünür
+urun,fiyat_okunmaz,hata,Fiyat arka planla neredeyse aynı renkte
+urun,duzen_bozuk,hata,İçerik dar bir sütuna sıkışır
+urun,baslik_kesik,hata,Başlığın üst yarısı kesilir
+urun,renk_tonu,kozmetik,Butonun rengi hafifçe değişir
+urun,kayma_1px,kozmetik,"Göz fark etmez, pikseller değişir"
+urun,kose_yuvarlama,kozmetik,Köşeler biraz daha yuvarlak
+urun,golge,kozmetik,Hafif gölge
+urun,harf_araligi,kozmetik,Metinler hafif genişler
+urun,kalin_baslik,kozmetik,Başlık biraz kalınlaşır
+urun,dolgu,kozmetik,Buton birkaç piksel büyür
+urun,arka_plan_tonu,kozmetik,Arka plan tonu hafifçe değişir
+sepet,buton_yok,hata,Kullanıcı ana işlemi yapamaz
+sepet,menu_yok,hata,"Gezinme kaybolur, sayfa yukarı kayar"
+sepet,metin_tasmasi,hata,"Başlık kutusundan taşar, yanındakiyle çakışır"
+sepet,ust_uste_binme,hata,Buton metnin üstüne biner
+sepet,gorsel_kirik,hata,Kırık görsel simgesi görünür
+sepet,fiyat_okunmaz,hata,Fiyat arka planla neredeyse aynı renkte
+sepet,duzen_bozuk,hata,İçerik dar bir sütuna sıkışır
+sepet,baslik_kesik,hata,Başlığın üst yarısı kesilir
+sepet,renk_tonu,kozmetik,Butonun rengi hafifçe değişir
+sepet,kayma_1px,kozmetik,"Göz fark etmez, pikseller değişir"
+sepet,kose_yuvarlama,kozmetik,Köşeler biraz daha yuvarlak
+sepet,golge,kozmetik,Hafif gölge
+sepet,harf_araligi,kozmetik,Metinler hafif genişler
+sepet,kalin_baslik,kozmetik,Başlık biraz kalınlaşır
+sepet,dolgu,kozmetik,Buton birkaç piksel büyür
+sepet,arka_plan_tonu,kozmetik,Arka plan tonu hafifçe değişir
