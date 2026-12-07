@@ -1,0 +1,16 @@
+{
+  "en_buyuk_piksel_farki": 0,
+  "cekim_sayisi": 3,
+  "sayfalar": [
+    "anasayfa",
+    "urunler",
+    "urun",
+    "sepet"
+  ],
+  "pencere": [
+    1280,
+    1000
+  ],
+  "tarayici": "159.0.8154.58",
+  "tarih": "2026-12-19T14:30:42"
+}
