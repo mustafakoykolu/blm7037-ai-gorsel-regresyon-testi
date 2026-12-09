@@ -25,18 +25,54 @@ BOZULMALAR = {
 }
 
 KITAPLAR = [
-    {"no": 1, "ad": "Kayıp Şehrin Haritası", "yazar": "Deniz Aydın", "fiyat": "145,00 TL", "kapak": "kapak1.svg",
-     "aciklama": "Eski bir haritanın peşine düşen genç bir kartografın, unutulmuş bir liman şehrinde geçen yolculuğu."},
-    {"no": 2, "ad": "Çınar Altında Sohbetler", "yazar": "Selin Kaya", "fiyat": "98,50 TL", "kapak": "kapak2.svg",
-     "aciklama": "Bir mahalle kahvesinde kırk yıl boyunca anlatılan hikâyelerden derlenmiş öyküler."},
-    {"no": 3, "ad": "Gece Yarısı Treni", "yazar": "Murat Öz", "fiyat": "120,00 TL", "kapak": "kapak3.svg",
-     "aciklama": "Ankara'dan Kars'a giden son trende tanışan yedi yolcunun bir gecesi."},
-    {"no": 4, "ad": "Denizin Öteki Yüzü", "yazar": "Ayşe Güler", "fiyat": "132,00 TL", "kapak": "kapak4.svg",
-     "aciklama": "Ege kıyısında bir balıkçı ailesinin üç kuşak boyunca denizle kurduğu bağ."},
-    {"no": 5, "ad": "Küçük Bahçenin Sırrı", "yazar": "Emre Çelik", "fiyat": "87,00 TL", "kapak": "kapak5.svg",
-     "aciklama": "Büyükannesinin bahçesinde eski bir sandık bulan çocuğun yaz tatili."},
-    {"no": 6, "ad": "Işıkların Söndüğü Gün", "yazar": "Zeynep Ünal", "fiyat": "156,00 TL", "kapak": "kapak6.svg",
-     "aciklama": "Bütün şehrin elektriğinin kesildiği bir günde birbirine dokunan hayatlar."},
+    {
+        "no": 1,
+        "ad": "Kayıp Şehrin Haritası",
+        "yazar": "Deniz Aydın",
+        "fiyat": "145,00 TL",
+        "kapak": "kapak1.svg",
+        "aciklama": "Eski bir haritanın peşine düşen genç bir kartografın, unutulmuş bir liman şehrinde geçen yolculuğu.",
+    },
+    {
+        "no": 2,
+        "ad": "Çınar Altında Sohbetler",
+        "yazar": "Selin Kaya",
+        "fiyat": "98,50 TL",
+        "kapak": "kapak2.svg",
+        "aciklama": "Bir mahalle kahvesinde kırk yıl boyunca anlatılan hikâyelerden derlenmiş öyküler.",
+    },
+    {
+        "no": 3,
+        "ad": "Gece Yarısı Treni",
+        "yazar": "Murat Öz",
+        "fiyat": "120,00 TL",
+        "kapak": "kapak3.svg",
+        "aciklama": "Ankara'dan Kars'a giden son trende tanışan yedi yolcunun bir gecesi.",
+    },
+    {
+        "no": 4,
+        "ad": "Denizin Öteki Yüzü",
+        "yazar": "Ayşe Güler",
+        "fiyat": "132,00 TL",
+        "kapak": "kapak4.svg",
+        "aciklama": "Ege kıyısında bir balıkçı ailesinin üç kuşak boyunca denizle kurduğu bağ.",
+    },
+    {
+        "no": 5,
+        "ad": "Küçük Bahçenin Sırrı",
+        "yazar": "Emre Çelik",
+        "fiyat": "87,00 TL",
+        "kapak": "kapak5.svg",
+        "aciklama": "Büyükannesinin bahçesinde eski bir sandık bulan çocuğun yaz tatili.",
+    },
+    {
+        "no": 6,
+        "ad": "Işıkların Söndüğü Gün",
+        "yazar": "Zeynep Ünal",
+        "fiyat": "156,00 TL",
+        "kapak": "kapak6.svg",
+        "aciklama": "Bütün şehrin elektriğinin kesildiği bir günde birbirine dokunan hayatlar.",
+    },
 ]
 
 SEPET = {"kitaplar": [KITAPLAR[0], KITAPLAR[2]], "toplam": "265,00 TL"}
