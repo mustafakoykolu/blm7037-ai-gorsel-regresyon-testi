@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Görsel regresyon testi · sonuçlar</title>
+  <style>
+    :root {
+      --metin: #17191c; --ikincil: #4f555c; --soluk: #737a82;
+      --cizgi: rgba(23, 25, 28, .1); --zemin: #ffffff; --yuzey: #f5f6f7;
+      --hata: #b8432f; --kozmetik: #3a6ea5;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--zemin); color: var(--metin);
+           font: 15px/1.6 "DejaVu Sans", "Segoe UI", system-ui, sans-serif; }
+    main { max-width: 1240px; margin: 0 auto; padding: 48px 32px 32px; }
+    h1 { margin: 0 0 8px; font-size: 28px; font-weight: 500; }
+    h2 { margin: 0 0 16px; font-size: 20px; font-weight: 500; }
+    h3 { margin: 32px 0 12px; font-size: 16px; font-weight: 500; }
+    p { margin: 0; }
+    .soru { max-width: 760px; color: var(--ikincil); }
+    section { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--cizgi); }
+    .aciklama { margin-bottom: 20px; color: var(--ikincil); }
+
+    form { display: flex; align-items: flex-end; gap: 16px; }
+    label { display: flex; flex-direction: column; gap: 4px; color: var(--ikincil); font-size: 13px; }
+    select, button { height: 40px; padding: 0 12px; border-radius: 8px; font: inherit; }
+    select { min-width: 220px; border: 1px solid rgba(23, 25, 28, .2); background: var(--zemin); color: var(--metin); }
+    button { padding: 0 20px; border: 0; background: var(--metin); color: #fff; cursor: pointer; }
+    button:hover { background: #33373c; }
+    button:focus-visible, select:focus-visible { outline: 2px solid var(--kozmetik); outline-offset: 2px; }
+    .uyari { margin-top: 16px; padding: 12px 16px; border-radius: 8px; background: #fbf1ee; color: #7a2c1f; }
+
+    .goruntuler { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+    figure { margin: 0; }
+    figure img { display: block; width: 100%; border: 1px solid var(--cizgi); border-radius: 8px; }
+    figcaption { margin-top: 8px; color: var(--ikincil); font-size: 13px; }
+
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    th, td { padding: 8px 12px; border-bottom: 1px solid var(--cizgi); text-align: left; white-space: nowrap; }
+    th { color: var(--soluk); font-size: 13px; font-weight: 400; }
+    td.sayi, th.sayi { text-align: right; }
+    tr.vurgu td { background: var(--yuzey); }
+    .canli-tablo { max-width: 880px; margin-top: 24px; }
+
+    .etiket { display: inline-block; min-width: 72px; font-weight: 500; }
+    .etiket.hata { color: var(--hata); }
+    .etiket.kozmetik { color: var(--kozmetik); }
+    .sonuc-yanlis { color: var(--hata); }
+    .sonuc-dogru { color: var(--soluk); }
+    .nokta { display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; }
+    .nokta.hata { background: var(--hata); }
+    .nokta.kozmetik { background: var(--kozmetik); }
+
+    .grafikler img { display: block; width: 100%; margin-top: 8px; border: 1px solid var(--cizgi); border-radius: 8px; }
+    .grafikler img.ikincil { max-width: 820px; }
+    td.yanlis-1 { color: var(--metin); background: #f8ebe8; }
+    td.yanlis-2 { color: var(--metin); background: #f0d2cb; }
+    td.yanlis-0 { color: var(--soluk); }
+
+    footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--cizgi);
+             color: var(--soluk); font-size: 13px; }
+    footer p + p { margin-top: 4px; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Görsel regresyon testi: dört yöntemin karşılaştırması</h1>
+    <p class="soru">Piksel farkı, SSIM, CLIP ve DINOv2, anlamlı arayüz hatalarını kozmetik farklardan ne kadar doğru ayırır?
+      Köşe Kitapçı mağazasının 4 sayfasında 16 bozulma, toplam 64 etiketli örnek.</p>
+  </header>
+
+  <section>
+    <h2>Canlı karşılaştırma</h2>
+    <p class="aciklama">Selenium temiz ve bozuk sayfayı şimdi çeker; dört yöntem tohum 42 ile seçilen eşiklerle karar verir.</p>
+    <form method="post" action="/karsilastir">
+      <label>Sayfa
+        <select name="sayfa">
+          {% for s in sayfalar %}<option value="{{ s }}"{% if s == secili[0] %} selected{% endif %}>{{ s }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Bozulma
+        <select name="bozulma">
+          {% for b in bozulmalar %}<option value="{{ b }}"{% if b == secili[1] %} selected{% endif %}>{{ b }}</option>{% endfor %}
+        </select>
+      </label>
+      <button type="submit">Karşılaştır</button>
+    </form>
+    {% if uyari %}<p class="uyari">{{ uyari }}</p>{% endif %}
+
+    {% if canli %}
+    <div class="goruntuler">
+      <figure><a href="/sonuclar/canli/temiz.png?v={{ canli.surum }}" target="_blank"><img src="/sonuclar/canli/temiz.png?v={{ canli.surum }}" alt="Temiz sayfa"></a>
+        <figcaption>Temiz: {{ canli.sayfa }}</figcaption></figure>
+      <figure><a href="/sonuclar/canli/bozuk.png?v={{ canli.surum }}" target="_blank"><img src="/sonuclar/canli/bozuk.png?v={{ canli.surum }}" alt="Bozuk sayfa"></a>
+        <figcaption>Bozuk: {{ canli.bozulma }}</figcaption></figure>
+      <figure><a href="/sonuclar/canli/kutulu.png?v={{ canli.surum }}" target="_blank"><img src="/sonuclar/canli/kutulu.png?v={{ canli.surum }}" alt="Fark kutuları çizilmiş bozuk sayfa"></a>
+        <figcaption>Fark kutuları (yalnızca gösterim, skora katılmaz)</figcaption></figure>
+    </div>
+    <table class="canli-tablo">
+      <tr><th>Yöntem</th><th class="sayi">Skor</th><th class="sayi">Eşik</th><th>Karar</th><th>Doğru cevap</th><th>Sonuç</th></tr>
+      {% for s in canli.satirlar %}
+      <tr>
+        <td>{{ s.yontem }}</td>
+        <td class="sayi">{{ "%.5f"|format(s.skor) }}</td>
+        <td class="sayi">{{ "%.5f"|format(s.esik) }}</td>
+        <td><span class="etiket {{ s.karar }}">{{ "HATA" if s.karar == "hata" else "KOZMETİK" }}</span></td>
+        <td><span class="nokta {{ canli.dogru_cevap }}"></span>{{ canli.dogru_cevap }}</td>
+        <td class="{{ 'sonuc-dogru' if s.dogru else 'sonuc-yanlis' }}">{{ "doğru" if s.dogru else "yanlış" }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% endif %}
+  </section>
+
+  <section>
+    <h2>Toplu sonuçlar</h2>
+    {% if metrikler %}
+    <p class="aciklama">Eşik 32 kalibrasyon örneğinde seçildi, ölçüm diğer 32 test örneğinde yapıldı (tohum 42).
+      Son sütun 0–9 tohumlarıyla 10 farklı bölmenin F1 ortalaması ve standart sapmasıdır. Pozitif sınıf hatadır.</p>
+    <table>
+      <tr><th>Yöntem</th><th class="sayi">Precision</th><th class="sayi">Recall</th><th class="sayi">F1</th>
+        <th class="sayi">Doğruluk</th><th class="sayi">F1, 10 tohum</th></tr>
+      {% for ad, m in metrikler.yontemler.items() %}
+      <tr{% if ad.startswith("Naif") %} class="vurgu"{% endif %}>
+        <td>{{ ad }}</td>
+        <td class="sayi">{{ "%.3f"|format(m.precision) }}</td>
+        <td class="sayi">{{ "%.3f"|format(m.recall) }}</td>
+        <td class="sayi">{{ "%.3f"|format(m.f1) }}</td>
+        <td class="sayi">{{ "%.3f"|format(m.dogruluk) }}</td>
+        <td class="sayi">{{ "%.3f"|format(m.f1_ort) }} ± {{ "%.3f"|format(m.f1_std) }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <div class="grafikler">
+      <h3>Skor dağılımı ve eşikler</h3>
+      <img src="/sonuclar/skor_dagilimi.png" alt="Her yöntem için hata ve kozmetik örneklerin skor dağılımı">
+      <h3>Test F1 karşılaştırması</h3>
+      <img class="ikincil" src="/sonuclar/f1_karsilastirma.png" alt="Yöntemlere göre test F1 çubuk grafiği">
+      <h3>Karışıklık matrisleri</h3>
+      <img class="ikincil" src="/sonuclar/karisiklik_matrisleri.png" alt="Her yöntem için karışıklık matrisi">
+    </div>
+
+    <h3>Bozulma bazında yanlış sayısı</h3>
+    <p class="aciklama">Tohum 42 eşikleri 64 örneğin tümüne uygulandı. Her hücre, o bozulmanın 4 sayfasından kaçında yöntemin yanıldığını gösterir.</p>
+    {% set adlar = metrikler.bozulma_bazinda[0].keys()|reject("in", ["bozulma", "etiket"])|list %}
+    <table>
+      <tr><th>Bozulma</th><th>Etiket</th>{% for ad in adlar %}<th class="sayi">{{ ad }}</th>{% endfor %}</tr>
+      {% for b in metrikler.bozulma_bazinda %}
+      <tr>
+        <td>{{ b.bozulma }}</td>
+        <td><span class="nokta {{ b.etiket }}"></span>{{ b.etiket }}</td>
+        {% for ad in adlar %}
+        <td class="sayi yanlis-{{ [b[ad], 2]|min }}">{{ b[ad] }}/4</td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}
+    <p class="uyari">sonuclar/metrikler.json bulunamadı. Önce <code>python -m arac.degerlendir</code> çalıştırın.</p>
+    {% endif %}
+  </section>
+
+  <footer>
+    {% if gurultu %}
+    <p>Gürültü kontrolü: her sayfanın 3 çekimi arasındaki en büyük piksel farkı {{ gurultu.en_buyuk_piksel_farki }}
+      ({{ gurultu.sayfalar|length }} sayfa, pencere {{ gurultu.pencere|join("×") }}).</p>
+    {% endif %}
+    {% if ortam %}
+    <p>Ortam: Python {{ ortam.python }}, torch {{ ortam.torch }}, transformers {{ ortam.transformers }},
+      scikit-learn {{ ortam["scikit-learn"] }}, Selenium {{ ortam.selenium }}, Chrome {{ ortam.chrome }} ·
+      modeller {{ ortam.modeller|join(", ") }} · tohum {{ ortam.tohum }}, tekrar tohumları 0–9 · {{ ortam.tarih }}</p>
+    {% endif %}
+  </footer>
+</main>
+</body>
+</html>
