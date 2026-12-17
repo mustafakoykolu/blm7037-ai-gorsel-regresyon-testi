@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>VisionGuard raporu – 2026-12-17 10:44:55</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; margin: 24px; color: #222; background: #fafafa; }
+  h1 { margin-bottom: 4px; }
+  .meta { color: #555; margin-bottom: 16px; }
+  table { border-collapse: collapse; width: 100%; background: #fff; }
+  th, td { border: 1px solid #ddd; padding: 6px 8px; text-align: left; vertical-align: top; font-size: 14px; }
+  th { background: #f0f0f0; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; color: #fff; font-weight: bold; }
+  .PASS { background: #2e7d32; } .WARN { background: #ef6c00; } .FAIL { background: #c62828; }
+  .note { color: #8a5a00; font-size: 13px; }
+  section.page { background: #fff; border: 1px solid #ddd; margin-top: 24px; padding: 16px; }
+  .slider { display: inline-block; max-width: 960px; }
+  .frame { position: relative; }
+  .frame img { display: block; max-width: 100%; }
+  .frame .after { position: absolute; inset: 0; clip-path: inset(0 0 0 50%); }
+  .slider input { width: 100%; }
+  .diff img { max-width: 960px; width: 100%; border: 1px solid #ccc; }
+</style>
+</head>
+<body>
+<h1>VisionGuard görsel regresyon raporu</h1>
+<div class="meta">
+  2026-12-17 10:44:55 · Ortam: docker-chrome-1280x1024 · Tarayıcı: Chrome 159.0.8154.58 ·
+  Sağlayıcı: rule_based · Senaryolar: dynamic_data,render_shift_1px,missing_button,font_fallback<br>
+  Özet: 0 PASS, 0 WARN, 4 FAIL
+</div>
+
+<table>
+  <tr>
+    <th>Sayfa</th><th>Klasik karar</th><th>Nihai karar</th><th>Kural</th><th>SSIM</th>
+    <th>Fark oranı</th><th>Tekrar</th><th>YZ açıklaması</th><th>Olay</th>
+  </tr>
+  
+  <tr>
+    <td><a href="#detail">Ürün detayı</a></td>
+    <td><span class="badge FAIL">FAIL</span></td>
+    <td><span class="badge FAIL">FAIL</span></td>
+    <td>K3</td>
+    <td>0.9968</td>
+    <td>%0.352</td>
+    <td>3/3</td>
+    <td>
+      Gerçek hata; olay raporu açıldı.
+      <br><b>layout_shift</b> (minor,
+        güven 0.75, rule_based): 1 bölgede görsel fark var. Kural tabanlı mod farkın zararsız veya kasıtlı olup olmadığını ayırt edemediği için hata kabul edildi.
+        
+      
+    </td>
+    <td><a href="../incidents/INC-001.md">INC-001</a> (Açık)</td>
+  </tr>
+  
+  <tr>
+    <td><a href="#home">Ana sayfa</a></td>
+    <td><span class="badge FAIL">FAIL</span></td>
+    <td><span class="badge FAIL">FAIL</span></td>
+    <td>K3</td>
+    <td>0.9973</td>
+    <td>%0.115</td>
+    <td>3/3</td>
+    <td>
+      Gerçek hata; olay raporu açıldı.
+      <br><b>layout_shift</b> (minor,
+        güven 0.75, rule_based): 2 bölgede görsel fark var. Kural tabanlı mod farkın zararsız veya kasıtlı olup olmadığını ayırt edemediği için hata kabul edildi.
+        
+      
+    </td>
+    <td><a href="../incidents/INC-002.md">INC-002</a> (Açık)</td>
+  </tr>
+  
+  <tr>
+    <td><a href="#products">Ürün listesi</a></td>
+    <td><span class="badge FAIL">FAIL</span></td>
+    <td><span class="badge FAIL">FAIL</span></td>
+    <td>K3</td>
+    <td>0.9299</td>
+    <td>%3.217</td>
+    <td>3/3</td>
+    <td>
+      Gerçek hata; olay raporu açıldı.
+      <br><b>layout_shift</b> (major,
+        güven 0.80, rule_based): Sayfanın yaklaşık %42&#39;i değişti; sayfa düzeni bozulmuş olabilir.
+        
+      
+    </td>
+    <td><a href="../incidents/INC-003.md">INC-003</a> (Açık)</td>
+  </tr>
+  
+  <tr>
+    <td><a href="#login">Giriş</a></td>
+    <td><span class="badge FAIL">FAIL</span></td>
+    <td><span class="badge FAIL">FAIL</span></td>
+    <td>K3</td>
+    <td>0.9898</td>
+    <td>%0.657</td>
+    <td>3/3</td>
+    <td>
+      Gerçek hata; olay raporu açıldı.
+      <br><b>layout_shift</b> (minor,
+        güven 0.75, rule_based): 11 bölgede görsel fark var. Kural tabanlı mod farkın zararsız veya kasıtlı olup olmadığını ayırt edemediği için hata kabul edildi.
+        
+      
+    </td>
+    <td><a href="../incidents/INC-004.md">INC-004</a> (Açık)</td>
+  </tr>
+  
+</table>
+
+
+<section class="page" id="detail">
+  <h2>Ürün detayı – <span class="badge FAIL">FAIL</span></h2>
+  <p>Önce/sonra: kaydırıcıyı sürükleyin (sol: baseline, sağ: güncel).</p>
+  <div class="slider">
+    <div class="frame">
+      <img src="detail_baseline.png" alt="baseline">
+      <div class="after"><img src="detail_current.png" alt="güncel"></div>
+    </div>
+    <input type="range" min="0" max="100" value="50" aria-label="Önce/sonra kaydırıcısı">
+  </div>
+  <h3>Fark bölgeleri (1)</h3>
+  <div class="diff"><img src="detail_diff.png" alt="fark"></div>
+</section>
+
+<section class="page" id="home">
+  <h2>Ana sayfa – <span class="badge FAIL">FAIL</span></h2>
+  <p>Önce/sonra: kaydırıcıyı sürükleyin (sol: baseline, sağ: güncel).</p>
+  <div class="slider">
+    <div class="frame">
+      <img src="home_baseline.png" alt="baseline">
+      <div class="after"><img src="home_current.png" alt="güncel"></div>
+    </div>
+    <input type="range" min="0" max="100" value="50" aria-label="Önce/sonra kaydırıcısı">
+  </div>
+  <h3>Fark bölgeleri (2)</h3>
+  <div class="diff"><img src="home_diff.png" alt="fark"></div>
+</section>
+
+<section class="page" id="products">
+  <h2>Ürün listesi – <span class="badge FAIL">FAIL</span></h2>
+  <p>Önce/sonra: kaydırıcıyı sürükleyin (sol: baseline, sağ: güncel).</p>
+  <div class="slider">
+    <div class="frame">
+      <img src="products_baseline.png" alt="baseline">
+      <div class="after"><img src="products_current.png" alt="güncel"></div>
+    </div>
+    <input type="range" min="0" max="100" value="50" aria-label="Önce/sonra kaydırıcısı">
+  </div>
+  <h3>Fark bölgeleri (2)</h3>
+  <div class="diff"><img src="products_diff.png" alt="fark"></div>
+</section>
+
+<section class="page" id="login">
+  <h2>Giriş – <span class="badge FAIL">FAIL</span></h2>
+  <p>Önce/sonra: kaydırıcıyı sürükleyin (sol: baseline, sağ: güncel).</p>
+  <div class="slider">
+    <div class="frame">
+      <img src="login_baseline.png" alt="baseline">
+      <div class="after"><img src="login_current.png" alt="güncel"></div>
+    </div>
+    <input type="range" min="0" max="100" value="50" aria-label="Önce/sonra kaydırıcısı">
+  </div>
+  <h3>Fark bölgeleri (11)</h3>
+  <div class="diff"><img src="login_diff.png" alt="fark"></div>
+</section>
+
+
+<script>
+  // Önce/sonra kaydırıcısı: güncel görüntünün sol kısmını kırparak baseline'ı gösterir.
+  document.querySelectorAll(".slider").forEach(function (slider) {
+    var after = slider.querySelector(".after");
+    var range = slider.querySelector("input");
+    function update() {
+      after.style.clipPath = "inset(0 0 0 " + range.value + "%)";
+    }
+    range.addEventListener("input", update);
+    update();
+  });
+</script>
+</body>
+</html>
