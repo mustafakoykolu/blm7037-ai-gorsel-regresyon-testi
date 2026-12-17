@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="banner">
+  <h1>
+    <span class="promo-default">Yaz fırsatları başladı</span>
+    <span class="promo-winter">Kış indirimi</span>
+  </h1>
+  <p>Seçili ürünlerde %20'ye varan indirim.</p>
+  <a class="btn" href="{{ url_for('shop.product_list') }}">Alışverişe başla</a>
+</section>
+
+<section class="live-orders">
+  Bugün <strong id="order-count">{{ order_count }}</strong> sipariş verildi.
+  <span id="last-update"></span>
+</section>
+
+<h2>Öne çıkan ürünler</h2>
+<div class="grid grid-3">
+  {% for product in featured %}
+  <div class="card">
+    <div class="thumb" style="background: {{ product.color }}">{{ product.name[:1] }}</div>
+    <div class="name">{{ product.name }}</div>
+    <div class="price">{{ product.price|price }}</div>
+    <a class="btn btn-small" href="{{ url_for('shop.product_detail', product_id=product.id) }}">İncele</a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

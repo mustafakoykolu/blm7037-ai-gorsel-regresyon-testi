@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Ürünler – MiniMarket{% endblock %}
+{% block content %}
+<h1>Ürünler</h1>
+<div class="filters">
+  <a class="chip {% if not category %}active{% endif %}" href="{{ url_for('shop.product_list') }}">Tümü</a>
+  {% for name in categories %}
+  <a class="chip {% if category == name %}active{% endif %}" href="{{ url_for('shop.product_list', category=name) }}">{{ name }}</a>
+  {% endfor %}
+</div>
+<div class="grid grid-4 product-grid">
+  {% for product in products %}
+  <a class="card product-link" href="{{ url_for('shop.product_detail', product_id=product.id) }}">
+    <div class="thumb" style="background: {{ product.color }}">{{ product.name[:1] }}</div>
+    <div class="name">{{ product.name }}</div>
+    <div class="price">{{ product.price|price }}</div>
+  </a>
+  {% endfor %}
+</div>
+{% endblock %}
