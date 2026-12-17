@@ -7,6 +7,8 @@ import sys
 from datetime import datetime
 from functools import partial
 
+from selenium.common.exceptions import WebDriverException
+
 from visionguard import config
 from visionguard.capture import CaptureError, browser, capture_page, set_scenarios
 from visionguard.classifiers import PROVIDERS, get_classifier
@@ -24,6 +26,7 @@ LATEST_FILE = config.REPORTS_DIR / "latest.json"
 def selected_pages(names):
     if not names:
         return config.PAGES
+    names = list(dict.fromkeys(names))  # tekrarlanan sayfa bir kez koşar
     unknown = [name for name in names if name not in config.PAGES_BY_NAME]
     if unknown:
         raise SystemExit(f"Bilinmeyen sayfa: {', '.join(unknown)}. Seçenekler: {', '.join(config.PAGES_BY_NAME)}")
@@ -32,6 +35,12 @@ def selected_pages(names):
 
 def split_list(text):
     return [item.strip() for item in text.split(",") if item.strip()] if text else []
+
+
+def apply_scenarios(driver, text):
+    unknown = set_scenarios(driver, split_list(text))
+    if unknown:
+        raise SystemExit(f"Bilinmeyen senaryo: {', '.join(unknown)}. Geçerli adlar /admin/scenarios sayfasındadır.")
 
 
 def cmd_baseline(args):
@@ -85,7 +94,7 @@ def cmd_run(args):
     results = []
     with browser(args.headed) as driver:
         if args.scenarios is not None:
-            set_scenarios(driver, split_list(args.scenarios))
+            apply_scenarios(driver, args.scenarios)
         browser_version = driver.capabilities.get("browserVersion", "?")
         for page in selected_pages(args.pages):
             baseline_path = config.baseline_dir() / f"{page.name}.png"
@@ -110,6 +119,7 @@ def cmd_run(args):
             {
                 "run_dir": str(run_dir),
                 "current": {item.page.name: item.inspection.result.current_path for item in results},
+                "decisions": {item.page.name: item.decision.status for item in results},
             },
             indent=2,
         ),
@@ -127,6 +137,10 @@ def cmd_approve(args):
         source = latest["current"].get(page.name)
         if not source:
             raise SystemExit(f"Son koşuda {page.title} sayfası yok.")
+        if latest.get("decisions", {}).get(page.name) == FAIL and not args.force:
+            raise SystemExit(
+                f"{page.title} son koşuda FAIL (gerçek hata). Hata bilerek kabul ediliyorsa --force ile onaylayın."
+            )
         target = config.baseline_dir() / f"{page.name}.png"
         shutil.copyfile(source, target)
         print(f"{page.title}: yeni baseline onaylandı ({source} -> {target})")
@@ -159,6 +173,7 @@ def build_parser():
 
     approve = sub.add_parser("approve", help="son koşudaki görüntüyü yeni baseline yapar")
     approve.add_argument("pages", nargs="+")
+    approve.add_argument("--force", action="store_true", help="FAIL olan sayfayı da onayla")
     approve.set_defaults(func=cmd_approve)
 
     evaluate = sub.add_parser("evaluate", help="15 durumu koşar ve metrikleri üretir")
@@ -180,4 +195,9 @@ def main(argv=None):
         return args.func(args)
     except CaptureError as error:
         print(f"Ortam sorunu: {error}", file=sys.stderr)
-        return 2
+    except WebDriverException as error:
+        print(f"Ortam sorunu (Selenium): {error.msg}", file=sys.stderr)
+    except ValueError as error:
+        print(f"Yapılandırma hatası: {error}", file=sys.stderr)
+    # 2: ortam veya yapılandırma sorunu; 1 (görsel FAIL) ile karışmaz.
+    return 2

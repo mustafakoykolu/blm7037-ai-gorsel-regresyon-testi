@@ -59,8 +59,11 @@ docker compose run --rm --entrypoint pytest visionguard            # tüm testle
 ```
 
 `run` komutu `--scenarios` verilmezse sunucudaki seçimi (admin sayfası) kullanır; `--scenarios ""` tüm senaryoları
-kapatır. `--provider` ile sağlayıcı seçilir, `--pages detail,login` ile sayfa sınırlanır. Çıkış kodu: FAIL varsa 1,
-ortam sorunu (ör. sayfa zamanında hazır olmadı) varsa 2.
+kapatır; bilinmeyen senaryo adı hata verir. `--provider` ile sağlayıcı seçilir, `--pages detail,login` ile sayfa
+sınırlanır. Çıkış kodu: FAIL varsa 1; ortam sorunu (uygulamaya ulaşılamadı, sayfa zamanında hazır olmadı) veya
+yapılandırma hatası (ör. farklı boyutlu baseline) varsa 2.
+
+`approve`, son koşuda FAIL (gerçek hata) olan bir sayfayı yalnızca `--force` ile onaylar.
 
 Rapor `reports/run-<zaman>/report.html`, olaylar `reports/incidents/` altına yazılır.
 
@@ -129,7 +132,7 @@ kapsama eşiği ve görsel regresyon koşusunu çalıştırır; SonarQube Cloud 
 - `docs/test_plan.md` – IEEE 829 test planı, risk tablosu, izlenebilirlik
 - `docs/test_design.md` – EP, BVA, karar tablosu, durum geçişi, hata tahminleme
 - `docs/review_log.md` – resmi gözden geçirme kaydı (şablon)
-- `docs/exploratory_session.md` – keşifsel test oturumu (şablon)
+- `docs/exploratory_session.md` – keşifsel test oturumu ve bulunan kusurlar
 - `docs/metrics.md` – kapsama, McCabe, MI, LOC, YZ metrikleri
 - `docs/test_summary_report.md` – çıkış kriterlerinin değerlendirmesi
 
@@ -140,4 +143,5 @@ kapsama eşiği ve görsel regresyon koşusunu çalıştırır; SonarQube Cloud 
    listesi PASS, diğer ikisi FAIL ve olay raporu açılır.
 3. Senaryolar kapatılıp `new_theme` açılır, `run` tekrarlanır → ana sayfa WARN (kasıtlı), `approve home`;
    ürün detayı ve giriş PASS olduğu için olaylar onay testiyle "Kapalı" olur.
-4. B planı: `--provider rule_based` (internetsiz). Yedek rapor `reports/demo_backup/` altında tutulur.
+4. B planı: `--provider rule_based` (internetsiz). Kural tabanlı modla üretilmiş yedek rapor
+   `reports/demo_backup/` altındadır (bkz. oradaki README).

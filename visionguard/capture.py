@@ -87,8 +87,12 @@ def wait_ready(driver):
 
 
 def set_scenarios(driver, names):
+    """Senaryoları açar ve uygulamanın tanımadığı adları döndürür."""
     driver.get(f"{config.APP_URL}/admin/scenarios?scenarios={','.join(names)}")
     wait_ready(driver)
+    checked = driver.find_elements(By.CSS_SELECTOR, "input[name='scenario']:checked")
+    active = {box.get_attribute("value") for box in checked}
+    return [name for name in names if name not in active]
 
 
 def click_menu(driver, link_text):

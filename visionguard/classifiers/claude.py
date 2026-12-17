@@ -66,10 +66,9 @@ class ClaudeClassifier(Classifier):
             "extra_body": {"fallbacks": "default"},
         }
 
-    def classify(self, result, page):
-        start = time.perf_counter()
+    def send(self, result, page):
         try:
-            response = self.get_client().messages.parse(
+            return self.get_client().messages.parse(
                 model=self.model,
                 max_tokens=16000,
                 messages=[{"role": "user", "content": build_content(result, page)}],
@@ -84,7 +83,15 @@ class ClaudeClassifier(Classifier):
             raise ClassifierError("Claude API'ye bağlanılamadı veya zaman aşımı") from error
         except anthropic.AnthropicError as error:
             raise ClassifierError(f"Claude istemcisi kullanılamıyor: {error}") from error
+        except TypeError as error:
+            # SDK kimlik bilgisi (anahtar, token veya profil) bulamazsa TypeError fırlatır.
+            if "authentication" not in str(error):
+                raise
+            raise ClassifierError("Claude kimlik bilgisi bulunamadı (ANTHROPIC_API_KEY tanımlı değil)") from error
 
+    def classify(self, result, page):
+        start = time.perf_counter()
+        response = self.send(result, page)
         if response.stop_reason == "refusal":
             raise ClassifierError("Claude isteği yanıtlamayı reddetti")
         if response.parsed_output is None:

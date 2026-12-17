@@ -6,16 +6,16 @@ Bu dosyadaki değerler araçlarla ölçülür; elle sayı yazılmaz. "Yapay zek�
 ## Kapsama (pytest-cov)
 
 Komut: `docker compose run --rm --entrypoint pytest visionguard --cov --cov-report=term --cov-report=xml`
-(birim + tümleştirme + sistem testleri, 126 test).
+(birim + tümleştirme + sistem testleri, 133 test).
 
 | Ölçüt | Değer | Hedef (çıkış kriteri) | Durum |
 | --- | --- | --- | --- |
-| İfade (statement) kapsaması | %92,6 (760 / 821) | ≥ %80 | Sağlandı |
-| Dal (karar) kapsaması | %82,8 (106 / 128) | ≥ %70 | Sağlandı |
+| İfade (statement) kapsaması | %92,9 (783 / 843) | ≥ %80 | Sağlandı |
+| Dal (karar) kapsaması | %83,6 (112 / 134) | ≥ %70 | Sağlandı |
 | Karar tablosu kapsaması (`decide()`) | 6 / 6 kural | %100 | Sağlandı |
 | Olay durum geçişleri (0-anahtar) | 3 / 3 geçerli geçiş + 6 geçersiz geçiş testi | %100 | Sağlandı |
 
-Ölçüm tarihi: 2026-12-17. Kapsanmayan satırların çoğu yalnızca gerçek API'de oluşan hata dallarıdır
+Ölçüm tarihi: 2026-12-17 (keşifsel test düzeltmelerinden sonra). Kapsanmayan satırların çoğu yalnızca gerçek API'de oluşan hata dallarıdır
 (`claude.py`, `gemini.py`) ve uzun süren `evaluate` döngüsüdür (`evaluate.py`).
 
 ## Kod metrikleri (radon, Ruff)
@@ -24,11 +24,11 @@ Komutlar: `radon cc visionguard demo_app -s -a`, `radon mi visionguard demo_app 
 
 | Ölçüt | Değer | Hedef | Durum |
 | --- | --- | --- | --- |
-| En yüksek McCabe v(G) | 7 (`cmd_run`, `run_evaluation`, `ClaudeClassifier.classify`) | ≤ 10 | Sağlandı |
-| Ortalama McCabe v(G) | 2,5 (A sınıfı, 117 blok) | – | – |
+| En yüksek McCabe v(G) | 8 (`cmd_run`) | ≤ 10 | Sağlandı |
+| Ortalama McCabe v(G) | 2,5 (A sınıfı, 119 blok) | – | – |
 | Ruff C901 (en fazla 10) | 0 ihlal | 0 | Sağlandı |
-| Bakım yapılabilirlik indeksi (MI) | Tüm dosyalar A sınıfı (en düşük: `evaluate.py` 31,3) | Tümü A | Sağlandı |
-| LOC / SLOC / LLOC | 1522 / 1147 / 974 (yalnızca `visionguard` ve `demo_app`) | – | – |
+| Bakım yapılabilirlik indeksi (MI) | Tüm dosyalar A sınıfı (en düşük: `evaluate.py` 33,0) | Tümü A | Sağlandı |
+| LOC / SLOC / LLOC | 1553 / 1172 / 997 (yalnızca `visionguard` ve `demo_app`) | – | – |
 | Yorum oranı (radon: C % L / (C + M) % L) | %1 / %2 (tek satırlık docstring'ler sayılmaz) | %30'a yakın | Sapma |
 
 **Sapma gerekçesi (yorum oranı):** Projenin kod yazım kuralı "yorumlar az, kısa ve sadedir; yalnızca koddan
@@ -48,9 +48,10 @@ Geliştirme sırasında kendi kodumuzda bulunan kusurlar GitHub Issues'a olay ş
 
 | Ölçüt | Değer |
 | --- | --- |
-| Kayıtlı kusur sayısı (GitHub Issues, `olay` etiketi) | _doldurulacak_ |
-| KLOC (SLOC / 1000) | 1,147 |
-| Kusur yoğunluğu (kusur / KLOC) | _doldurulacak_ |
+| Keşifsel test oturumunda bulunan kusur (`docs/exploratory_session.md`) | 8 (2 büyük, 4 küçük, 2 kozmetik), hepsi düzeltildi |
+| Kayıtlı kusur sayısı (GitHub Issues, `olay` etiketi) | _doldurulacak_ (yukarıdaki 8 kusur henüz girilmedi) |
+| KLOC (SLOC / 1000) | 1,172 |
+| Kusur yoğunluğu (kusur / KLOC) | 8 / 1,172 ≈ 6,8 (yalnızca keşifsel oturum; Issues girilince güncellenir) |
 
 ## Yapay zekâ metrikleri
 

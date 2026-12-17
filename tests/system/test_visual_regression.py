@@ -66,3 +66,9 @@ def test_cli_baseline_run_and_confirmation_test(driver, tmp_path, monkeypatch):
     assert load_incidents(cli.INCIDENTS_FILE)[0].state == CLOSED
     assert list((tmp_path / "reports").glob("run-*/report.html"))
     assert cli.main(["approve", "detail"]) == 0
+
+
+def test_unknown_scenario_name_is_rejected(driver):
+    # Keşifsel testte bulundu: yanlış yazılan senaryo sessizce yok sayılıp sayfa PASS oluyordu.
+    with pytest.raises(SystemExit, match="Bilinmeyen senaryo: missing_buton"):
+        cli.main(["run", "--scenarios", "missing_buton", "--pages", "detail", "--provider", "rule_based"])

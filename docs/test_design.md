@@ -62,7 +62,9 @@ Yapay zekânın bu sınırı nerede çizdiği `evaluate` ile ölçülür.
 | --- | --- | --- |
 | Farklı boyutlu iki görüntü | `ValueError`, "boyutları farklı" mesajı | `test_different_sizes_give_clear_error` |
 | Bilinmeyen sağlayıcı adı | `ValueError` | `test_get_classifier` |
-| Bilinmeyen senaryo adı | yok sayılır | `test_parse_scenarios_ignores_unknown_names` |
+| Bilinmeyen senaryo adı (uygulama tarafı) | yok sayılır | `test_parse_scenarios_ignores_unknown_names` |
+| Bilinmeyen senaryo adı (komut satırı) | "Bilinmeyen senaryo" hatası | `test_unknown_scenario_name_is_rejected` |
+| Tekrarlanan sayfa adı | bir kez koşar | `test_repeated_pages_run_once` |
 
 ## 3. Karar tablosu (`decide()`)
 
@@ -121,12 +123,12 @@ Tipik görsel hatalar düşünülerek seçilen senaryolar ve doğru cevapları (
 
 ### Keşifsel test
 
-60 dakikalık bir oturum yapılır; tüzük ve notlar `docs/exploratory_session.md` dosyasındadır.
+Oturumun tüzüğü, notları ve bulunan 8 kusur `docs/exploratory_session.md` dosyasındadır; kusurların hepsi düzeltilip testle güvenceye alındı.
 
 ## 6. Test durumları özeti
 
 | Seviye | Dosya | Test sayısı |
 | --- | --- | --- |
-| Bileşen | `tests/unit/` | 100 |
+| Bileşen | `tests/unit/` | 106 |
 | Tümleştirme | `tests/integration/` | 6 |
-| Sistem | `tests/system/` | 20 (4 baseline + 15 senaryo + 1 uçtan uca CLI) |
+| Sistem | `tests/system/` | 21 (4 baseline + 15 senaryo + 1 uçtan uca CLI + 1 bilinmeyen senaryo) |
