@@ -8,7 +8,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 COPY . .
-RUN pip install ".[dev]"
+# Düzenlenebilir kurulum: paket her zaman /app altındaki kodu ve klasörleri kullanır.
+RUN pip install -e ".[dev]"
 
 EXPOSE 5000
 CMD ["flask", "--app", "demo_app.app", "run", "--host", "0.0.0.0", "--port", "5000"]

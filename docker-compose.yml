@@ -8,6 +8,8 @@ services:
       default:
         # "app" adı .app üst alan adıyla çakışır; Chrome onu HSTS yüzünden HTTPS'e zorlar.
         aliases: [minimarket]
+    environment:
+      TZ: Europe/Istanbul
     volumes:
       - .:/app
     healthcheck:
@@ -38,6 +40,7 @@ services:
     profiles: ["cli"]
     environment:
       APP_URL: http://minimarket:5000
+      TZ: Europe/Istanbul
       SELENIUM_URL: http://selenium:4444/wd/hub
     env_file:
       - path: .env
