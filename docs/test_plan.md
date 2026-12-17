@@ -79,8 +79,8 @@ test planı resmi gözden geçirmeden geçmiş.
 
 - **Askıya alma:** Aynı sayfanın iki ardışık temiz yakalaması farklıysa ortam kararsızdır; koşu durdurulur
   (`baseline` komutu bunu otomatik denetler).
-- **Ortam hatası:** `TimeoutException` gibi Selenium istisnaları ürün kusuru değil ortam sorunu olarak raporlanır
-  (çıkış kodu 2).
+- **Ortam hatası:** `TimeoutException`, ağ hatası gibi Selenium istisnaları ürün kusuru değil ortam sorunu olarak
+  raporlanır (çıkış kodu 2); farklı boyutlu baseline gibi yapılandırma hataları da kod 2 ile biter.
 - **Devam:** Ortam düzeltildikten sonra baseline yeniden alınır ve iki kişi onaylar.
 
 ## 8. Test çıktıları
@@ -150,6 +150,9 @@ Kilometre taşları temel test sürecini izler:
 | G12 Sayfalar onaylı baseline ile uyumlu (regresyon) | `test_visual_regression.py::test_page_matches_approved_baseline` |
 | G13 Onay testi olayı kapatır; `approve` baseline'ı günceller | `test_visual_regression.py::test_cli_baseline_run_and_confirmation_test` |
 | G14 Metrikler (TP, FP, recall, FPR...) doğru hesaplanır | `tests/unit/test_evaluate.py` |
+| G15 Ortam ve yapılandırma hataları çıkış kodu 2 ile, traceback'siz bildirilir | `test_cli.py::test_environment_and_configuration_errors_exit_with_2` |
+| G16 FAIL olan sayfa yalnızca `--force` ile onaylanır | `test_cli.py::test_approve_refuses_failed_page_without_force` |
+| G17 Bilinmeyen senaryo adı reddedilir | `test_visual_regression.py::test_unknown_scenario_name_is_rejected` |
 
 ## 14. Onaylar
 
