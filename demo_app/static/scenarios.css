@@ -1,0 +1,23 @@
+/* Her senaryo yalnızca kendi sayfasını etkiler (page-* sınıfı). */
+
+.sc-missing_button.page-detail #add-to-cart { visibility: hidden; }
+
+.sc-overlap.page-home .banner { position: relative; margin-top: -52px; z-index: 5; }
+
+.sc-price_contrast.page-products .price { color: #d6d6d6; }
+
+.sc-text_overflow.page-products .product-grid .card:first-child .name { white-space: nowrap; }
+
+.sc-misalign_20px.page-products .product-grid .card:nth-child(6) { position: relative; top: 20px; }
+
+.sc-font_fallback.page-login,
+.sc-font_fallback.page-login input,
+.sc-font_fallback.page-login .btn { font-family: "DejaVu Serif", "Times New Roman", serif; }
+
+.sc-render_shift_1px.page-products main { position: relative; left: 1px; top: 1px; }
+.sc-render_shift_2px.page-products main { position: relative; left: 2px; top: 2px; }
+
+.sc-new_theme.page-home .btn { background: #2e9e4f; }
+
+.sc-promo_text.page-home .promo-default { display: none; }
+.sc-promo_text.page-home .promo-winter { display: inline; }
