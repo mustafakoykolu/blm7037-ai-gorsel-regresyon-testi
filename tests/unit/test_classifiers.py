@@ -162,3 +162,18 @@ def test_get_classifier():
 def test_prompt_contains_page_and_measurements(result):
     prompt = build_prompt(result, PAGE)
     assert PAGE.title in prompt and "SSIM" in prompt and "intentional_change" in prompt
+
+
+def test_claude_without_credentials_raises_classifier_error(result):
+    # Keşifsel testte bulundu: SDK kimlik bilgisi yoksa TypeError fırlatıyordu ve yedeğe düşülmüyordu.
+    error = TypeError('"Could not resolve authentication method. Expected one of api_key, auth_token..."')
+    classifier, _ = claude_with(error=error)
+    with pytest.raises(ClassifierError, match="kimlik bilgisi"):
+        classifier.classify(result, PAGE)
+    assert classify_with_fallback(classifier, result, PAGE).provider == "rule_based"
+
+
+def test_claude_other_type_errors_are_not_hidden(result):
+    classifier, _ = claude_with(error=TypeError("beklenmeyen argüman"))
+    with pytest.raises(TypeError):
+        classifier.classify(result, PAGE)
