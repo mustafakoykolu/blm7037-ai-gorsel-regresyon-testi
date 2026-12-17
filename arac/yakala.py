@@ -1,6 +1,5 @@
 """Selenium ile mağaza sayfalarının ekran görüntüsünü alır, gürültüyü kontrol eder ve veriyi toplar."""
 
-import csv
 import io
 import json
 from datetime import datetime
@@ -22,7 +21,7 @@ document.fonts.ready.then(() => bitti(Array.from(document.images).every(g => g.c
 
 
 def gorunen_alan(surucu):
-    """Görünen alanın (genişlik, yükseklik) değeri; yerel headless Chrome bunu ancak sayfa yüklenince günceller."""
+    """Boş bir sayfa açıp görünen alanı (genişlik, yükseklik) ölçer; yerel headless Chrome bunu ancak sayfa yüklenince günceller."""
     surucu.get("data:text/html,")
     return tuple(surucu.execute_script("return [window.innerWidth, window.innerHeight]"))
 
@@ -64,24 +63,18 @@ def ekran_al(surucu, sayfa, bozulma=None):
 
 
 def png_dizisi(png):
-    """PNG baytlarını RGB NumPy dizisine çevirir."""
-    return np.asarray(Image.open(io.BytesIO(png)).convert("RGB"), dtype=np.int16)
+    """PNG baytlarını RGB uint8 NumPy dizisine çevirir."""
+    return np.asarray(Image.open(io.BytesIO(png)).convert("RGB"))
 
 
 def gurultu_kontrolu(surucu):
-    """Her sayfayı 3 kez çeker ve çekimler arasındaki en büyük piksel farkını (0-255) döndürür."""
+    """Her sayfayı CEKIM_SAYISI kez çeker ve çekimler arasındaki en büyük piksel farkını (0-255) döndürür."""
     en_buyuk = 0
     for sayfa in ayarlar.SAYFALAR:
-        cekimler = [png_dizisi(ekran_al(surucu, sayfa)) for _ in range(3)]
-        for cekim in cekimler[1:]:
+        cekimler = [png_dizisi(ekran_al(surucu, sayfa)).astype(np.int16) for _ in range(ayarlar.CEKIM_SAYISI)]
+        for cekim in cekimler[1:]:  # int16: uint8 çıkarma işlemi taşmasın
             en_buyuk = max(en_buyuk, int(np.abs(cekim - cekimler[0]).max()))
     return en_buyuk
-
-
-def ornekleri_oku():
-    """etiketler.csv içindeki (sayfa, bozulma) çiftlerini döndürür."""
-    with open(ayarlar.ETIKETLER, encoding="utf-8") as f:
-        return [(satir["sayfa"], satir["bozulma"]) for satir in csv.DictReader(f)]
 
 
 def veri_topla():
@@ -93,7 +86,7 @@ def veri_topla():
         fark = gurultu_kontrolu(surucu)
         sonuc = {
             "en_buyuk_piksel_farki": fark,
-            "cekim_sayisi": 3,
+            "cekim_sayisi": ayarlar.CEKIM_SAYISI,
             "sayfalar": list(ayarlar.SAYFALAR),
             "pencere": [ayarlar.PENCERE_GENISLIK, ayarlar.PENCERE_YUKSEKLIK],
             "tarayici": surucu.capabilities.get("browserVersion"),
@@ -102,12 +95,13 @@ def veri_topla():
         (ayarlar.SONUC_KLASORU / "gurultu.json").write_text(json.dumps(sonuc, indent=2), encoding="utf-8")
         if fark > 0:
             raise SystemExit(f"Gürültü kontrolü başarısız: aynı sayfanın çekimleri {fark} kadar farklı.")
-        print("Gürültü kontrolü geçti: 3 çekim birebir aynı.")
+        print(f"Gürültü kontrolü geçti: {ayarlar.CEKIM_SAYISI} çekim birebir aynı.")
 
         for sayfa in ayarlar.SAYFALAR:
             (ayarlar.GORUNTU_KLASORU / f"{sayfa}__temiz.png").write_bytes(ekran_al(surucu, sayfa))
-        for sayfa, bozulma in ornekleri_oku():
-            (ayarlar.GORUNTU_KLASORU / f"{sayfa}__{bozulma}.png").write_bytes(ekran_al(surucu, sayfa, bozulma))
+        for s in ayarlar.etiketleri_oku():
+            png = ekran_al(surucu, s["sayfa"], s["bozulma"])
+            (ayarlar.GORUNTU_KLASORU / f"{s['sayfa']}__{s['bozulma']}.png").write_bytes(png)
     finally:
         surucu.quit()
     print(f"{len(list(ayarlar.GORUNTU_KLASORU.glob('*.png')))} görüntü kaydedildi: {ayarlar.GORUNTU_KLASORU}")

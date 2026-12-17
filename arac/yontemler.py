@@ -11,6 +11,7 @@ from skimage.metrics import structural_similarity
 from arac import ayarlar
 
 MODEL_BOYUTU = 224
+PAY = 16  # değişen bölge kutusunun her yandaki payı (px)
 
 
 def goruntu_oku(yol):
@@ -41,8 +42,9 @@ def degisen_bolge(a, b):
     if len(satirlar) == 0:
         return None
     yukseklik, genislik = a.shape[:2]
-    x0, x1 = _aralik(sutunlar.min() - 16, sutunlar.max() + 17, genislik)
-    y0, y1 = _aralik(satirlar.min() - 16, satirlar.max() + 17, yukseklik)
+    # Bitiş indisi dahil değil, bu yüzden max + 1.
+    x0, x1 = _aralik(sutunlar.min() - PAY, sutunlar.max() + 1 + PAY, genislik)
+    y0, y1 = _aralik(satirlar.min() - PAY, satirlar.max() + 1 + PAY, yukseklik)
     return int(x0), int(y0), int(x1), int(y1)
 
 
@@ -100,8 +102,9 @@ def clip_mesafesi(a, b, kesit=True):
     if parcalar is None:
         return 0.0
     model, isleyici = _clip()
-    cikti = model.get_image_features(pixel_values=_model_girdisi(isleyici, parcalar))
-    return _kosinus_mesafesi(cikti.pooler_output)  # transformers 5: 512 boyutlu, izdüşümü yapılmış embedding
+    # CLIP görüntü embedding'i: görüntü kodlayıcısının havuzlanmış çıktısı + izdüşüm katmanı (512 boyut).
+    havuz = model.vision_model(pixel_values=_model_girdisi(isleyici, parcalar)).pooler_output
+    return _kosinus_mesafesi(model.visual_projection(havuz))
 
 
 @torch.no_grad()

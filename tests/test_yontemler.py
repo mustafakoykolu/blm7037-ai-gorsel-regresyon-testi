@@ -7,11 +7,11 @@ from arac import ayarlar, yontemler
 
 
 def modeller_yuklu():
-    from transformers import AutoModel, CLIPModel
+    from transformers import AutoConfig
 
-    try:
-        CLIPModel.from_pretrained(ayarlar.CLIP_MODELI, local_files_only=True)
-        AutoModel.from_pretrained(ayarlar.DINO_MODELI, local_files_only=True)
+    try:  # Ağırlıkları yüklemeden yalnızca önbellekte olup olmadıklarına bakılır.
+        AutoConfig.from_pretrained(ayarlar.CLIP_MODELI, local_files_only=True)
+        AutoConfig.from_pretrained(ayarlar.DINO_MODELI, local_files_only=True)
         return True
     except OSError:
         return False
