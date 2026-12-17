@@ -1,0 +1,77 @@
+# Veri güdümlü değerlendirme seti: 15 durum, doğru cevaplarıyla (ground truth).
+# Doğru cevapları yapay zekâ kodunu yazmayan ekip üyesi (Kişi A) belirler.
+# expected: PASS / WARN / FAIL. Pozitif sınıf "gerçek hata"dır (expected: FAIL).
+cases:
+  # Gerçek hatalar (6 pozitif)
+  - id: missing_button
+    scenario: missing_button
+    page: detail
+    expected: FAIL
+    severity: critical
+  - id: overlap
+    scenario: overlap
+    page: home
+    expected: FAIL
+    severity: major
+  - id: price_contrast
+    scenario: price_contrast
+    page: products
+    expected: FAIL
+    severity: major
+  - id: text_overflow
+    scenario: text_overflow
+    page: products
+    expected: FAIL
+    severity: minor
+  - id: misalign_20px
+    scenario: misalign_20px
+    page: products
+    expected: FAIL
+    severity: minor
+  - id: font_fallback
+    scenario: font_fallback
+    page: login
+    expected: FAIL
+    severity: cosmetic
+
+  # Zararsız farklar (yanlış alarm adayları)
+  - id: dynamic_data
+    scenario: dynamic_data
+    page: home
+    expected: PASS
+  - id: render_shift_1px
+    scenario: render_shift_1px
+    page: products
+    expected: PASS
+  - id: render_shift_2px
+    scenario: render_shift_2px
+    page: products
+    expected: PASS
+
+  # Kasıtlı değişiklikler (onay bekler)
+  - id: new_theme
+    scenario: new_theme
+    page: home
+    expected: WARN
+  - id: promo_text
+    scenario: promo_text
+    page: home
+    expected: WARN
+
+  # Temiz durumlar: hiçbir senaryo açık değil
+  - id: clean_home
+    scenario: null
+    page: home
+    expected: PASS
+  - id: clean_products
+    scenario: null
+    page: products
+    expected: PASS
+  - id: clean_detail
+    scenario: null
+    page: detail
+    expected: PASS
+  - id: clean_login
+    scenario: null
+    page: login
+    expected: PASS
