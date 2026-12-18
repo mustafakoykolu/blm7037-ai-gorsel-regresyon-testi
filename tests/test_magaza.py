@@ -1,14 +1,11 @@
 """Mağaza sayfaları, bozulmalar ve etiket dosyası için testler."""
 
-import csv
-from pathlib import Path
-
 import pytest
 
+from arac import ayarlar
 from magaza.app import BOZULMALAR, app
 
-SAYFALAR = ["/", "/urunler", "/urun/1", "/sepet"]
-ETIKETLER = Path(__file__).parent.parent / "veri" / "etiketler.csv"
+SAYFALAR = list(ayarlar.SAYFALAR.values())
 
 
 @pytest.fixture
@@ -41,8 +38,7 @@ def test_bilinmeyen_bozulma_400(istemci):
 
 
 def test_etiketler_dosyasi():
-    with open(ETIKETLER, encoding="utf-8") as f:
-        satirlar = list(csv.DictReader(f))
+    satirlar = ayarlar.etiketleri_oku()
     assert len(satirlar) == 64
     etiketler = [s["etiket"] for s in satirlar]
     assert etiketler.count("hata") == 32
