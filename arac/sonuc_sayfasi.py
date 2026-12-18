@@ -1,22 +1,19 @@
 """Sonuç sayfası (:8000): seçilen bozulmayı canlı karşılaştırır ve önceden hesaplanmış toplu sonuçları gösterir."""
 
-import csv
 import json
 import time
 
 from flask import Flask, render_template, request, send_from_directory
 from PIL import Image
+from selenium.common.exceptions import WebDriverException
+from urllib3.exceptions import MaxRetryError
 
-from arac import ayarlar, yakala, yontemler
+from arac import ayarlar, degerlendir, yakala, yontemler
 
 app = Flask(__name__)
 
-CANLI_YONTEMLER = {
-    "Piksel farkı": yontemler.piksel_farki,
-    "SSIM": yontemler.ssim_farki,
-    "CLIP": yontemler.clip_mesafesi,
-    "DINOv2": yontemler.dino_mesafesi,
-}
+# Canlı karşılaştırma dört ana yöntemi kullanır; adlar esikler.json anahtarlarıyla aynıdır.
+CANLI_YONTEMLER = {ad: f for ad, (_, f) in degerlendir.YONTEMLER.items() if "tam sayfa" not in ad}
 
 
 def json_oku(ad):
@@ -24,29 +21,24 @@ def json_oku(ad):
     return json.loads(yol.read_text(encoding="utf-8")) if yol.exists() else None
 
 
-def etiketleri_oku():
-    """(sayfa, bozulma) -> etiket sözlüğü."""
-    with open(ayarlar.ETIKETLER, encoding="utf-8") as f:
-        return {(s["sayfa"], s["bozulma"]): s["etiket"] for s in csv.DictReader(f)}
-
-
-def canli_karsilastir(sayfa, bozulma):
-    """Temiz ve bozuk sayfayı o anda çeker, dört skoru hesaplar ve eşiklerle karar verir."""
+def ekranlari_al(sayfa, bozulma):
+    """Temiz ve bozuk sayfayı Selenium ile o anda çeker, PNG baytlarını döndürür."""
     surucu = yakala.surucu_ac()
     try:
-        temiz = yakala.png_dizisi(yakala.ekran_al(surucu, sayfa)).astype("uint8")
-        bozuk = yakala.png_dizisi(yakala.ekran_al(surucu, sayfa, bozulma)).astype("uint8")
+        return yakala.ekran_al(surucu, sayfa), yakala.ekran_al(surucu, sayfa, bozulma)
     finally:
         surucu.quit()
 
+
+def canli_karsilastir(sayfa, bozulma, temiz_png, bozuk_png, dogru_cevap, esikler):
+    """Görüntüleri sonuclar/canli/ altına yazar, dört skoru hesaplar ve eşiklerle karar verir."""
     klasor = ayarlar.SONUC_KLASORU / "canli"
     klasor.mkdir(parents=True, exist_ok=True)
-    kutulu, _ = yontemler.fark_kutulari(temiz, bozuk)
-    for ad, goruntu in [("temiz", temiz), ("bozuk", bozuk), ("kutulu", kutulu)]:
-        Image.fromarray(goruntu).save(klasor / f"{ad}.png")
+    (klasor / "temiz.png").write_bytes(temiz_png)
+    (klasor / "bozuk.png").write_bytes(bozuk_png)
+    temiz, bozuk = yakala.png_dizisi(temiz_png), yakala.png_dizisi(bozuk_png)
+    Image.fromarray(yontemler.fark_kutulari(temiz, bozuk)[0]).save(klasor / "kutulu.png")
 
-    esikler = json_oku("esikler.json")
-    dogru_cevap = etiketleri_oku()[(sayfa, bozulma)]
     satirlar = []
     for ad, fonksiyon in CANLI_YONTEMLER.items():
         skor = fonksiyon(temiz, bozuk)
@@ -59,28 +51,33 @@ def canli_karsilastir(sayfa, bozulma):
         "bozulma": bozulma,
         "dogru_cevap": dogru_cevap,
         "satirlar": satirlar,
-        "surum": int(time.time()),
+        "surum": int(time.time()),  # tarayıcı eski görüntüyü önbellekten göstermesin
     }
 
 
 @app.route("/", methods=["GET"])
 @app.route("/karsilastir", methods=["POST"])
 def ana_sayfa():
-    etiketler = etiketleri_oku()
+    etiketler = {(s["sayfa"], s["bozulma"]): s["etiket"] for s in ayarlar.etiketleri_oku()}
+    esikler = json_oku("esikler.json")
     canli, uyari = None, None
     secili = (request.form.get("sayfa", "urun"), request.form.get("bozulma", "renk_tonu"))
     if request.method == "POST":
         if secili not in etiketler:
             uyari = "Bu sayfa ve bozulma çifti etiketler.csv içinde yok."
+        elif esikler is None:
+            uyari = "sonuclar/esikler.json bulunamadı. Önce python -m arac.degerlendir çalıştırın."
         else:
             try:
-                canli = canli_karsilastir(*secili)
-            except Exception as hata:  # noqa: BLE001 - Selenium'a ulaşılamazsa sayfa çökmemeli.
+                pngler = ekranlari_al(*secili)
+            except (WebDriverException, MaxRetryError) as hata:  # Selenium'a ulaşılamazsa sayfa çökmez.
                 uyari = f"Canlı karşılaştırma yapılamadı (Selenium veya mağaza kapalı olabilir): {type(hata).__name__}"
+            else:
+                canli = canli_karsilastir(*secili, *pngler, etiketler[secili], esikler)
     return render_template(
         "sonuc.html",
-        sayfalar=list(dict.fromkeys(s for s, _ in etiketler)),
-        bozulmalar=list(dict.fromkeys(b for _, b in etiketler)),
+        sayfalar=list(ayarlar.SAYFALAR),
+        bozulmalar=list(dict.fromkeys(b for _, b in etiketler)),  # sırayı koruyarak tekrarsız
         secili=secili,
         canli=canli,
         uyari=uyari,

@@ -26,10 +26,10 @@ NAIF = "Naif (piksel > 0)"
 
 def skorlari_hesapla():
     """etiketler.csv içindeki her örnek için 6 skoru hesaplar ve skorlar.csv'ye yazar."""
-    with open(ayarlar.ETIKETLER, encoding="utf-8") as f:
-        satirlar = [{k: s[k] for k in ("sayfa", "bozulma", "etiket")} for s in csv.DictReader(f)]
+    satirlar = [{k: s[k] for k in ("sayfa", "bozulma", "etiket")} for s in ayarlar.etiketleri_oku()]
+    temizler = {s: yontemler.goruntu_oku(ayarlar.GORUNTU_KLASORU / f"{s}__temiz.png") for s in ayarlar.SAYFALAR}
     for satir in satirlar:
-        temiz = yontemler.goruntu_oku(ayarlar.GORUNTU_KLASORU / f"{satir['sayfa']}__temiz.png")
+        temiz = temizler[satir["sayfa"]]
         bozuk = yontemler.goruntu_oku(ayarlar.GORUNTU_KLASORU / f"{satir['sayfa']}__{satir['bozulma']}.png")
         for sutun, fonksiyon in YONTEMLER.values():
             satir[sutun] = fonksiyon(temiz, bozuk)
@@ -104,23 +104,27 @@ def degerlendir():
         f1ler = [t[ad]["f1"] for t in tekrarlar]
         metrikler[ad].update(f1_ort=float(np.mean(f1ler)), f1_std=float(np.std(f1ler)), f1_tohumlar=f1ler)
 
-    bozulma_hatalari = {}
+    # Bozulma bazında: tohum 42 eşikleriyle her yöntemin 4 sayfadan kaçında yanıldığı.
+    bozulmalar = {}
     for i, s in enumerate(satirlar):
-        hatalar = bozulma_hatalari.setdefault((s["bozulma"], s["etiket"]), dict.fromkeys(YONTEMLER, 0))
+        yeni = {"bozulma": s["bozulma"], "etiket": s["etiket"], "yanlis": dict.fromkeys(YONTEMLER, 0)}
+        satir = bozulmalar.setdefault(s["bozulma"], yeni)
         for ad in YONTEMLER:
-            hatalar[ad] += int((skor[ad][i] > esikler[ad]) != y[i])
+            satir["yanlis"][ad] += int((skor[ad][i] > esikler[ad]) != y[i])
+    bozulma_bazinda = list(bozulmalar.values())
 
     json_yaz("esikler.json", esikler)
     json_yaz(
         "metrikler.json",
         {
             "tohum": ayarlar.TOHUM,
+            "tekrar_tohumlari": list(ayarlar.TEKRAR_TOHUMLARI),
             "yontemler": metrikler,
-            "bozulma_bazinda": [{"bozulma": b, "etiket": e, **h} for (b, e), h in bozulma_hatalari.items()],
+            "bozulma_bazinda": bozulma_bazinda,
         },
     )
     json_yaz("ortam.json", ortam_bilgisi())
-    raporla.ozet_yaz(metrikler, bozulma_hatalari)
+    raporla.ozet_yaz(metrikler, bozulma_bazinda)
     raporla.grafikleri_ciz(metrikler, skor, y, esikler)
     print((ayarlar.SONUC_KLASORU / "ozet.md").read_text(encoding="utf-8"))
 
