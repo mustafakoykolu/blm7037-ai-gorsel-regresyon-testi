@@ -11,7 +11,10 @@ from arac import yakala
 def surucu():
     try:
         s = yakala.surucu_ac()
-    except (WebDriverException, MaxRetryError, RuntimeError) as hata:  # Selenium yoksa test atlanır.
+    except (
+        WebDriverException,
+        MaxRetryError,
+    ) as hata:  # Selenium yoksa test atlanır; yanlış pencere boyutu ise hata verir.
         pytest.skip(f"Selenium kullanılamıyor: {hata}")
     try:
         yakala.ekran_al(s, "anasayfa")
