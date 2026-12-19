@@ -9,13 +9,14 @@ plt.switch_backend("Agg")
 RENKLER = {"hata": "#b8432f", "kozmetik": "#3a6ea5"}  # her grafikte aynı iki renk
 
 
-def ozet_yaz(metrikler, bozulma_hatalari):
+def ozet_yaz(metrikler, bozulma_bazinda):
     """Rapora kopyalanacak Markdown tabloları: ana tablo ve bozulma bazında yanlış sayıları."""
-    yontem_adlari = list(next(iter(bozulma_hatalari.values())))
+    yontem_adlari = list(bozulma_bazinda[0]["yanlis"])
+    tohum, tekrar = ayarlar.TOHUM, len(ayarlar.TEKRAR_TOHUMLARI)
     satirlar = [
-        "## Ana tablo (test yarısı, tohum 42)",
+        f"## Ana tablo (test yarısı, tohum {tohum})",
         "",
-        "| Yöntem | Precision | Recall | F1 | Doğruluk | F1 (10 tohum) |",
+        f"| Yöntem | Precision | Recall | F1 | Doğruluk | F1 ({tekrar} tohum) |",
         "| --- | --- | --- | --- | --- | --- |",
     ]
     for ad, m in metrikler.items():
@@ -25,13 +26,15 @@ def ozet_yaz(metrikler, bozulma_hatalari):
         )
     satirlar += [
         "",
-        "## Bozulma bazında yanlış sayısı (tohum 42 eşikleri, 4 sayfa üzerinden)",
+        f"## Bozulma bazında yanlış sayısı (tohum {tohum} eşikleri, 4 sayfa üzerinden)",
         "",
         "| Bozulma | Etiket | " + " | ".join(yontem_adlari) + " |",
         "| --- " * (len(yontem_adlari) + 2) + "|",
     ]
-    for (bozulma, etiket), hatalar in bozulma_hatalari.items():
-        satirlar.append(f"| {bozulma} | {etiket} | " + " | ".join(f"{hatalar[ad]}/4" for ad in yontem_adlari) + " |")
+    for b in bozulma_bazinda:
+        satirlar.append(
+            f"| {b['bozulma']} | {b['etiket']} | " + " | ".join(f"{n}/4" for n in b["yanlis"].values()) + " |"
+        )
     (ayarlar.SONUC_KLASORU / "ozet.md").write_text("\n".join(satirlar) + "\n", encoding="utf-8")
 
 
@@ -54,7 +57,11 @@ def grafikleri_ciz(metrikler, skor, y, esikler):
     )
     ax.set(ylabel="Test F1 (hata sınıfı)", ylim=(0, 1.05))
     ax.tick_params(axis="x", rotation=20)
-    kaydet(fig, "f1_karsilastirma.png", "Yöntemlere göre test F1 (hata çubuğu: 10 tohumun standart sapması)")
+    kaydet(
+        fig,
+        "f1_karsilastirma.png",
+        f"Yöntemlere göre test F1 (hata çubuğu: {len(ayarlar.TEKRAR_TOHUMLARI)} tohumun standart sapması)",
+    )
 
     fig, eksenler = plt.subplots(2, 3, figsize=(13, 7.5))
     titreme = np.random.default_rng(ayarlar.TOHUM).uniform(-0.15, 0.15, len(y))
@@ -65,7 +72,7 @@ def grafikleri_ciz(metrikler, skor, y, esikler):
         ax.axhline(esikler[ad], color="#333333", linestyle="--", linewidth=1, label="eşik")
         ax.set(title=ad, yscale="log", xticks=[0, 1], xticklabels=["hata", "kozmetik"], ylabel="Fark skoru (log)")
     eksenler[0, 0].legend(fontsize=8)
-    kaydet(fig, "skor_dagilimi.png", "Skor dağılımı ve tohum 42 ile seçilen eşik (64 örnek)")
+    kaydet(fig, "skor_dagilimi.png", f"Skor dağılımı ve tohum {ayarlar.TOHUM} ile seçilen eşik ({len(y)} örnek)")
 
     fig, eksenler = plt.subplots(2, 4, figsize=(14, 7))
     for ax, ad in zip(eksenler.flat, adlar):
