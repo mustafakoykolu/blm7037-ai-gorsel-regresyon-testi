@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block sekme %}Ana sayfa{% endblock %}
+{% block baslik %}Haftanın kitabı{% endblock %}
+{% block not %}Raflardan bu hafta öne çıkan{% endblock %}
+{% block icerik %}
+<section class="one-cikan">
+  <img class="gorsel" src="{{ gorsel(kitap.kapak) }}" alt="{{ kitap.ad }} kapağı" width="300" height="424">
+  <div class="one-cikan-metin">
+    <h2>{{ kitap.ad }}</h2>
+    <p class="yazar">{{ kitap.yazar }}</p>
+    <p class="aciklama">{{ kitap.aciklama }}</p>
+    <p class="aciklama">Mahallemizin okurları bu hafta en çok bu kitabı sordu. Rafta son birkaç kopya kaldı.</p>
+    <p class="fiyat">{{ kitap.fiyat }}</p>
+    <a class="ana-buton" href="/urunler">Kitaplara göz at</a>
+  </div>
+</section>
+{% endblock %}

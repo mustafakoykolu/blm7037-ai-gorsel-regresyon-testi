@@ -1,0 +1,20 @@
+/* Her bozulma tek bir CSS kuralıdır; <body> sınıfıyla açılır. gorsel_kirik şablonda yapılır. */
+
+/* Hatalar */
+.bozulma-buton_yok .ana-buton { visibility: hidden; }
+.bozulma-menu_yok .ust-menu { display: none; }
+.bozulma-metin_tasmasi h1 { white-space: nowrap; width: 140px; overflow: visible; }
+.bozulma-ust_uste_binme .ana-buton { position: relative; top: -48px; }
+.bozulma-fiyat_okunmaz .fiyat { color: #eeeeee; }
+.bozulma-duzen_bozuk .icerik { width: 35%; }
+.bozulma-baslik_kesik h1 { height: 10px; overflow: hidden; }
+
+/* Kozmetik */
+.bozulma-renk_tonu .ana-buton { filter: hue-rotate(10deg); }
+.bozulma-kayma_1px .icerik { transform: translateX(1px); }
+.bozulma-kose_yuvarlama .ana-buton, .bozulma-kose_yuvarlama .gorsel { border-radius: 10px; }
+.bozulma-golge .gorsel { box-shadow: 0 2px 6px rgba(0, 0, 0, .15); }
+.bozulma-harf_araligi { letter-spacing: .3px; }
+.bozulma-kalin_baslik h1 { font-weight: 700; }
+.bozulma-dolgu .ana-buton { padding: 12px 22px; }
+.bozulma-arka_plan_tonu { background: #f3f1ec; }

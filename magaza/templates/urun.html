@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block sekme %}{{ kitap.ad }}{% endblock %}
+{% block baslik %}Kitap ayrıntısı{% endblock %}
+{% block not %}Kitaplar / {{ kitap.ad }}{% endblock %}
+{% block icerik %}
+<section class="urun">
+  <img class="gorsel" src="{{ gorsel(kitap.kapak) }}" alt="{{ kitap.ad }} kapağı" width="300" height="424">
+  <div class="urun-metin">
+    <h2>{{ kitap.ad }}</h2>
+    <p class="yazar">{{ kitap.yazar }}</p>
+    <p class="aciklama">{{ kitap.aciklama }}</p>
+    <dl class="kunye">
+      <dt>Sayfa</dt><dd>312</dd>
+      <dt>Yayınevi</dt><dd>Köşe Yayınları</dd>
+      <dt>Baskı</dt><dd>2026, 3. baskı</dd>
+    </dl>
+    <p class="fiyat">{{ kitap.fiyat }}</p>
+    <a class="ana-buton" href="/sepet">Sepete ekle</a>
+  </div>
+</section>
+{% endblock %}
