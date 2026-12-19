@@ -1,5 +1,17 @@
 {
   "tohum": 42,
+  "tekrar_tohumlari": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
   "yontemler": {
     "Piksel farkı": {
       "precision": 0.5517241379310345,
@@ -216,162 +228,194 @@
     {
       "bozulma": "buton_yok",
       "etiket": "hata",
-      "Piksel farkı": 0,
-      "SSIM": 0,
-      "CLIP": 0,
-      "DINOv2": 0,
-      "CLIP (tam sayfa)": 0,
-      "DINOv2 (tam sayfa)": 0
+      "yanlis": {
+        "Piksel farkı": 0,
+        "SSIM": 0,
+        "CLIP": 0,
+        "DINOv2": 0,
+        "CLIP (tam sayfa)": 0,
+        "DINOv2 (tam sayfa)": 0
+      }
     },
     {
       "bozulma": "menu_yok",
       "etiket": "hata",
-      "Piksel farkı": 0,
-      "SSIM": 0,
-      "CLIP": 0,
-      "DINOv2": 0,
-      "CLIP (tam sayfa)": 0,
-      "DINOv2 (tam sayfa)": 0
+      "yanlis": {
+        "Piksel farkı": 0,
+        "SSIM": 0,
+        "CLIP": 0,
+        "DINOv2": 0,
+        "CLIP (tam sayfa)": 0,
+        "DINOv2 (tam sayfa)": 0
+      }
     },
     {
       "bozulma": "metin_tasmasi",
       "etiket": "hata",
-      "Piksel farkı": 1,
-      "SSIM": 0,
-      "CLIP": 1,
-      "DINOv2": 1,
-      "CLIP (tam sayfa)": 0,
-      "DINOv2 (tam sayfa)": 4
+      "yanlis": {
+        "Piksel farkı": 1,
+        "SSIM": 0,
+        "CLIP": 1,
+        "DINOv2": 1,
+        "CLIP (tam sayfa)": 0,
+        "DINOv2 (tam sayfa)": 4
+      }
     },
     {
       "bozulma": "ust_uste_binme",
       "etiket": "hata",
-      "Piksel farkı": 0,
-      "SSIM": 0,
-      "CLIP": 0,
-      "DINOv2": 0,
-      "CLIP (tam sayfa)": 0,
-      "DINOv2 (tam sayfa)": 0
+      "yanlis": {
+        "Piksel farkı": 0,
+        "SSIM": 0,
+        "CLIP": 0,
+        "DINOv2": 0,
+        "CLIP (tam sayfa)": 0,
+        "DINOv2 (tam sayfa)": 0
+      }
     },
     {
       "bozulma": "gorsel_kirik",
       "etiket": "hata",
-      "Piksel farkı": 0,
-      "SSIM": 0,
-      "CLIP": 0,
-      "DINOv2": 0,
-      "CLIP (tam sayfa)": 0,
-      "DINOv2 (tam sayfa)": 0
+      "yanlis": {
+        "Piksel farkı": 0,
+        "SSIM": 0,
+        "CLIP": 0,
+        "DINOv2": 0,
+        "CLIP (tam sayfa)": 0,
+        "DINOv2 (tam sayfa)": 0
+      }
     },
     {
       "bozulma": "fiyat_okunmaz",
       "etiket": "hata",
-      "Piksel farkı": 0,
-      "SSIM": 0,
-      "CLIP": 0,
-      "DINOv2": 0,
-      "CLIP (tam sayfa)": 0,
-      "DINOv2 (tam sayfa)": 0
+      "yanlis": {
+        "Piksel farkı": 0,
+        "SSIM": 0,
+        "CLIP": 0,
+        "DINOv2": 0,
+        "CLIP (tam sayfa)": 0,
+        "DINOv2 (tam sayfa)": 0
+      }
     },
     {
       "bozulma": "duzen_bozuk",
       "etiket": "hata",
-      "Piksel farkı": 0,
-      "SSIM": 0,
-      "CLIP": 0,
-      "DINOv2": 0,
-      "CLIP (tam sayfa)": 0,
-      "DINOv2 (tam sayfa)": 0
+      "yanlis": {
+        "Piksel farkı": 0,
+        "SSIM": 0,
+        "CLIP": 0,
+        "DINOv2": 0,
+        "CLIP (tam sayfa)": 0,
+        "DINOv2 (tam sayfa)": 0
+      }
     },
     {
       "bozulma": "baslik_kesik",
       "etiket": "hata",
-      "Piksel farkı": 0,
-      "SSIM": 0,
-      "CLIP": 0,
-      "DINOv2": 0,
-      "CLIP (tam sayfa)": 0,
-      "DINOv2 (tam sayfa)": 0
+      "yanlis": {
+        "Piksel farkı": 0,
+        "SSIM": 0,
+        "CLIP": 0,
+        "DINOv2": 0,
+        "CLIP (tam sayfa)": 0,
+        "DINOv2 (tam sayfa)": 0
+      }
     },
     {
       "bozulma": "renk_tonu",
       "etiket": "kozmetik",
-      "Piksel farkı": 4,
-      "SSIM": 0,
-      "CLIP": 0,
-      "DINOv2": 0,
-      "CLIP (tam sayfa)": 0,
-      "DINOv2 (tam sayfa)": 0
+      "yanlis": {
+        "Piksel farkı": 4,
+        "SSIM": 0,
+        "CLIP": 0,
+        "DINOv2": 0,
+        "CLIP (tam sayfa)": 0,
+        "DINOv2 (tam sayfa)": 0
+      }
     },
     {
       "bozulma": "kayma_1px",
       "etiket": "kozmetik",
-      "Piksel farkı": 4,
-      "SSIM": 4,
-      "CLIP": 0,
-      "DINOv2": 0,
-      "CLIP (tam sayfa)": 4,
-      "DINOv2 (tam sayfa)": 0
+      "yanlis": {
+        "Piksel farkı": 4,
+        "SSIM": 4,
+        "CLIP": 0,
+        "DINOv2": 0,
+        "CLIP (tam sayfa)": 4,
+        "DINOv2 (tam sayfa)": 0
+      }
     },
     {
       "bozulma": "kose_yuvarlama",
       "etiket": "kozmetik",
-      "Piksel farkı": 1,
-      "SSIM": 2,
-      "CLIP": 2,
-      "DINOv2": 4,
-      "CLIP (tam sayfa)": 4,
-      "DINOv2 (tam sayfa)": 4
+      "yanlis": {
+        "Piksel farkı": 1,
+        "SSIM": 2,
+        "CLIP": 2,
+        "DINOv2": 4,
+        "CLIP (tam sayfa)": 4,
+        "DINOv2 (tam sayfa)": 4
+      }
     },
     {
       "bozulma": "golge",
       "etiket": "kozmetik",
-      "Piksel farkı": 4,
-      "SSIM": 3,
-      "CLIP": 0,
-      "DINOv2": 0,
-      "CLIP (tam sayfa)": 0,
-      "DINOv2 (tam sayfa)": 0
+      "yanlis": {
+        "Piksel farkı": 4,
+        "SSIM": 3,
+        "CLIP": 0,
+        "DINOv2": 0,
+        "CLIP (tam sayfa)": 0,
+        "DINOv2 (tam sayfa)": 0
+      }
     },
     {
       "bozulma": "harf_araligi",
       "etiket": "kozmetik",
-      "Piksel farkı": 4,
-      "SSIM": 4,
-      "CLIP": 2,
-      "DINOv2": 0,
-      "CLIP (tam sayfa)": 4,
-      "DINOv2 (tam sayfa)": 0
+      "yanlis": {
+        "Piksel farkı": 4,
+        "SSIM": 4,
+        "CLIP": 2,
+        "DINOv2": 0,
+        "CLIP (tam sayfa)": 4,
+        "DINOv2 (tam sayfa)": 0
+      }
     },
     {
       "bozulma": "kalin_baslik",
       "etiket": "kozmetik",
-      "Piksel farkı": 4,
-      "SSIM": 4,
-      "CLIP": 3,
-      "DINOv2": 2,
-      "CLIP (tam sayfa)": 4,
-      "DINOv2 (tam sayfa)": 1
+      "yanlis": {
+        "Piksel farkı": 4,
+        "SSIM": 4,
+        "CLIP": 3,
+        "DINOv2": 2,
+        "CLIP (tam sayfa)": 4,
+        "DINOv2 (tam sayfa)": 1
+      }
     },
     {
       "bozulma": "dolgu",
       "etiket": "kozmetik",
-      "Piksel farkı": 4,
-      "SSIM": 4,
-      "CLIP": 2,
-      "DINOv2": 1,
-      "CLIP (tam sayfa)": 1,
-      "DINOv2 (tam sayfa)": 1
+      "yanlis": {
+        "Piksel farkı": 4,
+        "SSIM": 4,
+        "CLIP": 2,
+        "DINOv2": 1,
+        "CLIP (tam sayfa)": 1,
+        "DINOv2 (tam sayfa)": 1
+      }
     },
     {
       "bozulma": "arka_plan_tonu",
       "etiket": "kozmetik",
-      "Piksel farkı": 4,
-      "SSIM": 1,
-      "CLIP": 0,
-      "DINOv2": 0,
-      "CLIP (tam sayfa)": 4,
-      "DINOv2 (tam sayfa)": 2
+      "yanlis": {
+        "Piksel farkı": 4,
+        "SSIM": 1,
+        "CLIP": 0,
+        "DINOv2": 0,
+        "CLIP (tam sayfa)": 4,
+        "DINOv2 (tam sayfa)": 2
+      }
     }
   ]
 }
