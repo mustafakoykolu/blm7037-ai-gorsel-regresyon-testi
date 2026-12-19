@@ -103,4 +103,4 @@ Kısaca: değişen bölge üzerinde çalışan CLIP ve DINOv2 en yüksek F1'i ve
 | --- | --- | --- |
 | Kişi 1 | Mağaza ve veri | `magaza/`, `veri/etiketler.csv`, `docs/etiket_kurallari.md`, `tests/test_magaza.py` |
 | Kişi 2 | Yakalama ve yöntemler | `arac/ayarlar.py`, `yakala.py`, `yontemler.py`, `modelleri_indir.py`, `arac/Dockerfile`, `veri/goruntuler/`, `tests/test_yontemler.py`, `tests/test_gurultu.py` |
-| Kişi 3 | Değerlendirme ve sonuçlar | `arac/degerlendir.py`, `raporla.py`, `sonuc_sayfasi.py`, `arac/templates/`, `sonuclar/`, `tests/test_degerlendir.py` |
+| Kişi 3 | Değerlendirme ve sonuçlar | `arac/degerlendir.py`, `raporla.py`, `sonuc_sayfasi.py`, `arac/templates/`, `arac/static/`, `sonuclar/`, `tests/test_degerlendir.py` |
