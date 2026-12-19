@@ -45,7 +45,7 @@ Sistem dört adımlık düz bir hattır; her adımın çıktısı bir sonrakinin
 3. **Değerlendirme** (`arac/degerlendir.py`): dört yöntem her temiz–bozuk çifti için bir fark skoru üretir. Eşikler seçilir, P/R/F1 hesaplanır, grafikler `sonuclar/` klasörüne yazılır.
 4. **Sonuç sayfası** (`arac/sonuc_sayfasi.py`): toplu sonuçları gösterir ve seçilen bir bozulmayı canlı karşılaştırır.
 
-Toplam 7 Python modülü ve 4 test dosyası vardır; her dosya 150 satırın altında kalır.
+Toplam 8 Python modülü ve 4 test dosyası vardır (grafik ve Markdown çıktısı 150 satır sınırı için `raporla.py` dosyasına ayrıldı); her dosya 150 satırın altında kalır.
 
 ```text
 gorsel-regresyon/
@@ -64,7 +64,8 @@ gorsel-regresyon/
 │   ├── ayarlar.py               # Kişi 2: adresler, pencere boyutu, tohum, sayfa listesi
 │   ├── yakala.py                # Kişi 2: Selenium, ekran görüntüsü, gürültü kontrolü, veri toplama
 │   ├── yontemler.py             # Kişi 2: piksel, SSIM, CLIP, DINOv2, değişen bölge, fark kutuları
-│   ├── degerlendir.py           # Kişi 3: skorlar, eşik, P/R/F1, 10 tohum, grafikler
+│   ├── degerlendir.py           # Kişi 3: skorlar, eşik, P/R/F1, 10 tohum
+│   ├── raporla.py               # Kişi 3: ozet.md tabloları ve üç grafik
 │   ├── sonuc_sayfasi.py         # Kişi 3: Flask sonuç sayfası (:8000)
 │   ├── templates/sonuc.html     # Kişi 3
 │   ├── modelleri_indir.py       # Kişi 2: imaj kurulurken modelleri indirir
@@ -247,7 +248,7 @@ Beklenen sonuçlar bir hipotezdir. Gerçek ölçüm başka çıkarsa demo için 
 ```yaml
 services:
   magaza:
-    build: ./magaza
+    build: { context: ., dockerfile: magaza/Dockerfile }
     ports: ["5000:5000"]
   selenium:
     image: selenium/standalone-chrome:4.55.0-20261212
@@ -255,6 +256,9 @@ services:
     ports: ["4444:4444", "7900:7900"]
     environment:
       SE_VNC_NO_PASSWORD: "true"
+      # Pencere 1280x1000 görünen alan + araç çubuğu ekrana sığsın diye
+      SE_SCREEN_WIDTH: "1920"
+      SE_SCREEN_HEIGHT: "1200"
   arac:
     build: { context: ., dockerfile: arac/Dockerfile }
     ports: ["8000:8000"]
@@ -350,7 +354,7 @@ Kodu Claude Code yazar; iş yine de dosya bazında üç kişiye bölünür. Her 
 
 |  | Kişi 1: Mağaza ve veri | Kişi 2: Yakalama ve yöntemler | Kişi 3: Değerlendirme ve sonuçlar |
 | --- | --- | --- | --- |
-| Kod | `magaza/` (rotalar, şablonlar, CSS, bozulmalar), `magaza/Dockerfile` | `arac/ayarlar.py`, `yakala.py`, `yontemler.py`, `modelleri_indir.py`, `arac/Dockerfile` | `arac/degerlendir.py`, `sonuc_sayfasi.py`, `templates/sonuc.html` |
+| Kod | `magaza/` (rotalar, şablonlar, CSS, bozulmalar), `magaza/Dockerfile` | `arac/ayarlar.py`, `yakala.py`, `yontemler.py`, `modelleri_indir.py`, `arac/Dockerfile` | `arac/degerlendir.py`, `raporla.py`, `sonuc_sayfasi.py`, `templates/sonuc.html` |
 | Veri ve çıktı | `veri/etiketler.csv`, `docs/etiket_kurallari.md` | `veri/goruntuler/`, `sonuclar/gurultu.json` | `sonuclar/` içindeki tablolar ve grafikler |
 | Test | `test_magaza.py` | `test_yontemler.py`, `test_gurultu.py` | `test_degerlendir.py` |
 | Ortak | `docker-compose.yml` | README kurulum bölümü | README demo bölümü |
@@ -409,7 +413,7 @@ Kodlama kullanıcının kendi bilgisayarında Claude Code ile yapılır. Aşağ�
 
 - Commit ve PR'lara asla Co-Authored-By: Claude, Claude-Session ya da "Generated with Claude Code" ekleme.
 - Commit mesajları tamamen Türkçe, kısa ve basit cümleler. İngilizce kelime veya feat: gibi önek yok.
-- Her commit yalnızca tek bir kişinin dosyalarına dokunur (Kişi 1: magaza/, veri/etiketler.csv, docs/; Kişi 2: arac/ayarlar.py, yakala.py, yontemler.py, modelleri_indir.py, arac/Dockerfile, veri/goruntuler/; Kişi 3: arac/degerlendir.py, sonuc_sayfasi.py, templates/, sonuclar/).
+- Her commit yalnızca tek bir kişinin dosyalarına dokunur (Kişi 1: magaza/, veri/etiketler.csv, docs/; Kişi 2: arac/ayarlar.py, yakala.py, yontemler.py, modelleri_indir.py, arac/Dockerfile, veri/goruntuler/; Kişi 3: arac/degerlendir.py, raporla.py, sonuc_sayfasi.py, templates/, sonuclar/).
 - Kod basit ve okunur, yalnızca isteneni yapar. Gereksiz sınıf ve soyutlama yok.
 - Yorumlar az, kısa, Türkçe. Dosya başında tek satırlık açıklama.
 - Arayüz değişikliklerinde unslop skill'ini kullan. Mağaza CSS'i veri toplandıktan sonra değişmez.
