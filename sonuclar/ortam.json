@@ -1,0 +1,33 @@
+{
+  "python": "3.12.10",
+  "numpy": "2.5.5",
+  "scikit-image": "0.26.0",
+  "opencv-python-headless": "5.1.0.95",
+  "scikit-learn": "1.10.0",
+  "torch": "2.16.0+cpu",
+  "transformers": "5.27.1",
+  "selenium": "4.55.0",
+  "chrome": "159.0.8154.58",
+  "modeller": [
+    "openai/clip-vit-base-patch32",
+    "facebook/dinov2-small"
+  ],
+  "tohum": 42,
+  "tekrar_tohumlari": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "pencere": [
+    1280,
+    1000
+  ],
+  "tarih": "2026-12-19T14:38:36"
+}

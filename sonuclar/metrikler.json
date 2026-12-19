@@ -1,0 +1,377 @@
+{
+  "tohum": 42,
+  "yontemler": {
+    "Piksel farkı": {
+      "precision": 0.5517241379310345,
+      "recall": 1.0,
+      "f1": 0.7111111111111111,
+      "dogruluk": 0.59375,
+      "karisiklik": [
+        [
+          3,
+          13
+        ],
+        [
+          0,
+          16
+        ]
+      ],
+      "f1_ort": 0.5997541229385308,
+      "f1_std": 0.09653606345327254,
+      "f1_tohumlar": [
+        0.6808510638297872,
+        0.6666666666666666,
+        0.7111111111111111,
+        0.6666666666666666,
+        0.5555555555555556,
+        0.4827586206896552,
+        0.48,
+        0.6382978723404256,
+        0.6808510638297872,
+        0.43478260869565216
+      ]
+    },
+    "SSIM": {
+      "precision": 0.5925925925925926,
+      "recall": 1.0,
+      "f1": 0.7441860465116279,
+      "dogruluk": 0.65625,
+      "karisiklik": [
+        [
+          5,
+          11
+        ],
+        [
+          0,
+          16
+        ]
+      ],
+      "f1_ort": 0.7177748884456202,
+      "f1_std": 0.05067030787034872,
+      "f1_tohumlar": [
+        0.7619047619047619,
+        0.7619047619047619,
+        0.8,
+        0.7272727272727273,
+        0.6486486486486487,
+        0.7272727272727273,
+        0.625,
+        0.7317073170731707,
+        0.7111111111111111,
+        0.6829268292682927
+      ]
+    },
+    "CLIP": {
+      "precision": 0.75,
+      "recall": 0.9375,
+      "f1": 0.8333333333333334,
+      "dogruluk": 0.8125,
+      "karisiklik": [
+        [
+          11,
+          5
+        ],
+        [
+          1,
+          15
+        ]
+      ],
+      "f1_ort": 0.842013789592737,
+      "f1_std": 0.07101361711702044,
+      "f1_tohumlar": [
+        0.9142857142857143,
+        0.9142857142857143,
+        0.9090909090909091,
+        0.8888888888888888,
+        0.72,
+        0.8571428571428571,
+        0.72,
+        0.8648648648648649,
+        0.8421052631578947,
+        0.7894736842105263
+      ]
+    },
+    "DINOv2": {
+      "precision": 0.7272727272727273,
+      "recall": 1.0,
+      "f1": 0.8421052631578947,
+      "dogruluk": 0.8125,
+      "karisiklik": [
+        [
+          10,
+          6
+        ],
+        [
+          0,
+          16
+        ]
+      ],
+      "f1_ort": 0.8449824781262489,
+      "f1_std": 0.06553654369395208,
+      "f1_tohumlar": [
+        0.9090909090909091,
+        0.9375,
+        0.8571428571428571,
+        0.9090909090909091,
+        0.7586206896551724,
+        0.8387096774193549,
+        0.7333333333333333,
+        0.875,
+        0.8571428571428571,
+        0.7741935483870968
+      ]
+    },
+    "CLIP (tam sayfa)": {
+      "precision": 0.5925925925925926,
+      "recall": 1.0,
+      "f1": 0.7441860465116279,
+      "dogruluk": 0.65625,
+      "karisiklik": [
+        [
+          5,
+          11
+        ],
+        [
+          0,
+          16
+        ]
+      ],
+      "f1_ort": 0.6560537943968177,
+      "f1_std": 0.13284524212829607,
+      "f1_tohumlar": [
+        0.7619047619047619,
+        0.7777777777777778,
+        0.7619047619047619,
+        0.4,
+        0.6976744186046512,
+        0.7692307692307693,
+        0.45454545454545453,
+        0.75,
+        0.5625,
+        0.625
+      ]
+    },
+    "DINOv2 (tam sayfa)": {
+      "precision": 0.6666666666666666,
+      "recall": 0.875,
+      "f1": 0.7567567567567568,
+      "dogruluk": 0.71875,
+      "karisiklik": [
+        [
+          9,
+          7
+        ],
+        [
+          2,
+          14
+        ]
+      ],
+      "f1_ort": 0.7919079230438257,
+      "f1_std": 0.07974069294228175,
+      "f1_tohumlar": [
+        0.8125,
+        0.875,
+        0.7647058823529411,
+        0.8823529411764706,
+        0.6896551724137931,
+        0.8125,
+        0.6206896551724138,
+        0.8484848484848485,
+        0.8484848484848485,
+        0.7647058823529411
+      ]
+    },
+    "Naif (piksel > 0)": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6666666666666666,
+      "dogruluk": 0.5,
+      "karisiklik": [
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          16
+        ]
+      ],
+      "f1_ort": 0.6666666666666667,
+      "f1_std": 1.1102230246251565e-16,
+      "f1_tohumlar": [
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666
+      ]
+    }
+  },
+  "bozulma_bazinda": [
+    {
+      "bozulma": "buton_yok",
+      "etiket": "hata",
+      "Piksel farkı": 0,
+      "SSIM": 0,
+      "CLIP": 0,
+      "DINOv2": 0,
+      "CLIP (tam sayfa)": 0,
+      "DINOv2 (tam sayfa)": 0
+    },
+    {
+      "bozulma": "menu_yok",
+      "etiket": "hata",
+      "Piksel farkı": 0,
+      "SSIM": 0,
+      "CLIP": 0,
+      "DINOv2": 0,
+      "CLIP (tam sayfa)": 0,
+      "DINOv2 (tam sayfa)": 0
+    },
+    {
+      "bozulma": "metin_tasmasi",
+      "etiket": "hata",
+      "Piksel farkı": 1,
+      "SSIM": 0,
+      "CLIP": 1,
+      "DINOv2": 1,
+      "CLIP (tam sayfa)": 0,
+      "DINOv2 (tam sayfa)": 4
+    },
+    {
+      "bozulma": "ust_uste_binme",
+      "etiket": "hata",
+      "Piksel farkı": 0,
+      "SSIM": 0,
+      "CLIP": 0,
+      "DINOv2": 0,
+      "CLIP (tam sayfa)": 0,
+      "DINOv2 (tam sayfa)": 0
+    },
+    {
+      "bozulma": "gorsel_kirik",
+      "etiket": "hata",
+      "Piksel farkı": 0,
+      "SSIM": 0,
+      "CLIP": 0,
+      "DINOv2": 0,
+      "CLIP (tam sayfa)": 0,
+      "DINOv2 (tam sayfa)": 0
+    },
+    {
+      "bozulma": "fiyat_okunmaz",
+      "etiket": "hata",
+      "Piksel farkı": 0,
+      "SSIM": 0,
+      "CLIP": 0,
+      "DINOv2": 0,
+      "CLIP (tam sayfa)": 0,
+      "DINOv2 (tam sayfa)": 0
+    },
+    {
+      "bozulma": "duzen_bozuk",
+      "etiket": "hata",
+      "Piksel farkı": 0,
+      "SSIM": 0,
+      "CLIP": 0,
+      "DINOv2": 0,
+      "CLIP (tam sayfa)": 0,
+      "DINOv2 (tam sayfa)": 0
+    },
+    {
+      "bozulma": "baslik_kesik",
+      "etiket": "hata",
+      "Piksel farkı": 0,
+      "SSIM": 0,
+      "CLIP": 0,
+      "DINOv2": 0,
+      "CLIP (tam sayfa)": 0,
+      "DINOv2 (tam sayfa)": 0
+    },
+    {
+      "bozulma": "renk_tonu",
+      "etiket": "kozmetik",
+      "Piksel farkı": 4,
+      "SSIM": 0,
+      "CLIP": 0,
+      "DINOv2": 0,
+      "CLIP (tam sayfa)": 0,
+      "DINOv2 (tam sayfa)": 0
+    },
+    {
+      "bozulma": "kayma_1px",
+      "etiket": "kozmetik",
+      "Piksel farkı": 4,
+      "SSIM": 4,
+      "CLIP": 0,
+      "DINOv2": 0,
+      "CLIP (tam sayfa)": 4,
+      "DINOv2 (tam sayfa)": 0
+    },
+    {
+      "bozulma": "kose_yuvarlama",
+      "etiket": "kozmetik",
+      "Piksel farkı": 1,
+      "SSIM": 2,
+      "CLIP": 2,
+      "DINOv2": 4,
+      "CLIP (tam sayfa)": 4,
+      "DINOv2 (tam sayfa)": 4
+    },
+    {
+      "bozulma": "golge",
+      "etiket": "kozmetik",
+      "Piksel farkı": 4,
+      "SSIM": 3,
+      "CLIP": 0,
+      "DINOv2": 0,
+      "CLIP (tam sayfa)": 0,
+      "DINOv2 (tam sayfa)": 0
+    },
+    {
+      "bozulma": "harf_araligi",
+      "etiket": "kozmetik",
+      "Piksel farkı": 4,
+      "SSIM": 4,
+      "CLIP": 2,
+      "DINOv2": 0,
+      "CLIP (tam sayfa)": 4,
+      "DINOv2 (tam sayfa)": 0
+    },
+    {
+      "bozulma": "kalin_baslik",
+      "etiket": "kozmetik",
+      "Piksel farkı": 4,
+      "SSIM": 4,
+      "CLIP": 3,
+      "DINOv2": 2,
+      "CLIP (tam sayfa)": 4,
+      "DINOv2 (tam sayfa)": 1
+    },
+    {
+      "bozulma": "dolgu",
+      "etiket": "kozmetik",
+      "Piksel farkı": 4,
+      "SSIM": 4,
+      "CLIP": 2,
+      "DINOv2": 1,
+      "CLIP (tam sayfa)": 1,
+      "DINOv2 (tam sayfa)": 1
+    },
+    {
+      "bozulma": "arka_plan_tonu",
+      "etiket": "kozmetik",
+      "Piksel farkı": 4,
+      "SSIM": 1,
+      "CLIP": 0,
+      "DINOv2": 0,
+      "CLIP (tam sayfa)": 4,
+      "DINOv2 (tam sayfa)": 2
+    }
+  ]
+}
