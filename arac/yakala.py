@@ -21,6 +21,12 @@ document.fonts.ready.then(() => bitti(Array.from(document.images).every(g => g.c
 """
 
 
+def gorunen_alan(surucu):
+    """Görünen alanın (genişlik, yükseklik) değeri; yerel headless Chrome bunu ancak sayfa yüklenince günceller."""
+    surucu.get("data:text/html,")
+    return tuple(surucu.execute_script("return [window.innerWidth, window.innerHeight]"))
+
+
 def surucu_ac():
     """Docker'daki Selenium'a ya da yerel headless Chrome'a bağlanır, görünen alanı 1280x1000 yapar."""
     secenekler = webdriver.ChromeOptions()
@@ -33,12 +39,12 @@ def surucu_ac():
         surucu = webdriver.Chrome(options=secenekler)
     surucu.set_script_timeout(ayarlar.BEKLEME_SURESI)
 
-    # Pencerenin araç çubuğu görünen alanı küçültür; farkı ölçüp pencereyi büyütüyoruz.
+    # Pencerenin araç çubuğu ve çerçevesi görünen alanı küçültür; farkı ölçüp pencereyi büyütüyoruz.
     hedef = (ayarlar.PENCERE_GENISLIK, ayarlar.PENCERE_YUKSEKLIK)
     surucu.set_window_size(*hedef)
-    genislik, yukseklik = surucu.execute_script("return [window.innerWidth, window.innerHeight]")
+    genislik, yukseklik = gorunen_alan(surucu)
     surucu.set_window_size(2 * hedef[0] - genislik, 2 * hedef[1] - yukseklik)
-    gorunen = tuple(surucu.execute_script("return [window.innerWidth, window.innerHeight]"))
+    gorunen = gorunen_alan(surucu)
     if gorunen != hedef:
         surucu.quit()
         raise RuntimeError(f"Görünen alan {gorunen} oldu, {hedef} olmalıydı.")
