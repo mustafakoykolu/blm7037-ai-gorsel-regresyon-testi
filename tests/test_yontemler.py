@@ -13,7 +13,7 @@ def modeller_yuklu():
         CLIPModel.from_pretrained(ayarlar.CLIP_MODELI, local_files_only=True)
         AutoModel.from_pretrained(ayarlar.DINO_MODELI, local_files_only=True)
         return True
-    except Exception:
+    except OSError:
         return False
 
 

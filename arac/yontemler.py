@@ -56,18 +56,20 @@ def _aralik(bas, son, sinir):
     return bas, son
 
 
-@lru_cache(maxsize=None)
+@lru_cache(maxsize=1)
 def _clip():
     from transformers import CLIPModel, CLIPProcessor
 
     return CLIPModel.from_pretrained(ayarlar.CLIP_MODELI).eval(), CLIPProcessor.from_pretrained(ayarlar.CLIP_MODELI)
 
 
-@lru_cache(maxsize=None)
+@lru_cache(maxsize=1)
 def _dino():
     from transformers import AutoImageProcessor, AutoModel
 
-    return AutoModel.from_pretrained(ayarlar.DINO_MODELI).eval(), AutoImageProcessor.from_pretrained(ayarlar.DINO_MODELI)
+    return AutoModel.from_pretrained(ayarlar.DINO_MODELI).eval(), AutoImageProcessor.from_pretrained(
+        ayarlar.DINO_MODELI
+    )
 
 
 def _model_girdisi(isleyici, goruntuler):

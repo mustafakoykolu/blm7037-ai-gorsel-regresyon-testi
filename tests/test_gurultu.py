@@ -1,6 +1,8 @@
 """Selenium ile her sayfanın 3 çekiminin birebir aynı olduğunu test eder."""
 
 import pytest
+from selenium.common.exceptions import WebDriverException
+from urllib3.exceptions import MaxRetryError
 
 from arac import yakala
 
@@ -9,11 +11,11 @@ from arac import yakala
 def surucu():
     try:
         s = yakala.surucu_ac()
-    except Exception as hata:  # Selenium yoksa test atlanır.
+    except (WebDriverException, MaxRetryError, RuntimeError) as hata:  # Selenium yoksa test atlanır.
         pytest.skip(f"Selenium kullanılamıyor: {hata}")
     try:
         yakala.ekran_al(s, "anasayfa")
-    except Exception as hata:
+    except WebDriverException as hata:
         s.quit()
         pytest.skip(f"Mağaza kullanılamıyor: {hata}")
     yield s
