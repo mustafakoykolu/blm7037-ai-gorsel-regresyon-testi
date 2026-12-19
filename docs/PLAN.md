@@ -106,13 +106,13 @@ Her sayfada aynı CSS sınıfları vardır: `.ust-menu`, `h1`, `.gorsel`, `.fiya
 | --- | --- | --- | --- |
 | `buton_yok` | hata | `.ana-buton { visibility: hidden }` | Kullanıcı ana işlemi yapamaz |
 | `menu_yok` | hata | `.ust-menu { display: none }` | Gezinme kaybolur, sayfa yukarı kayar |
-| `metin_tasmasi` | hata | `h1 { white-space: nowrap; width: 140px; overflow: visible }` | Başlık kutusundan taşar, yanındakiyle çakışır |
+| `metin_tasmasi` | hata | `h1 { white-space: nowrap; width: 40px; overflow: visible }` | Başlık kutusundan taşar, yanındakiyle çakışır |
 | `ust_uste_binme` | hata | `.ana-buton { position: relative; top: -48px }` | Buton metnin üstüne biner |
 | `gorsel_kirik` | hata | şablonda görsel adresi bozulur | Kırık görsel simgesi görünür |
 | `fiyat_okunmaz` | hata | `.fiyat { color: #eeeeee }` | Fiyat arka planla neredeyse aynı renkte |
 | `duzen_bozuk` | hata | `.icerik { width: 35% }` | İçerik dar bir sütuna sıkışır |
 | `baslik_kesik` | hata | `h1 { height: 10px; overflow: hidden }` | Başlığın üst yarısı kesilir |
-| `renk_tonu` | kozmetik | `.ana-buton { filter: hue-rotate(10deg) }` | Butonun rengi hafifçe değişir |
+| `renk_tonu` | kozmetik | `.ana-buton { filter: hue-rotate(20deg) }` | Butonun rengi hafifçe değişir |
 | `kayma_1px` | kozmetik | `.icerik { transform: translateX(1px) }` | Göz fark etmez, pikseller değişir |
 | `kose_yuvarlama` | kozmetik | `.ana-buton, .gorsel { border-radius: 10px }` | Köşeler biraz daha yuvarlak |
 | `golge` | kozmetik | `.gorsel { box-shadow: 0 2px 6px rgba(0,0,0,.15) }` | Hafif gölge |
