@@ -33,3 +33,13 @@ def test_ayni_tohum_ayni_bolme():
     y = np.array([1] * 32 + [0] * 32)
     assert np.array_equal(degerlendir.bol(y, 7)[0], degerlendir.bol(y, 7)[0])
     assert not np.array_equal(degerlendir.bol(y, 7)[0], degerlendir.bol(y, 8)[0])
+
+
+def test_sonuc_sayfasi_acilir():
+    from arac.sonuc_sayfasi import app
+
+    yanit = app.test_client().get("/")
+    metin = yanit.get_data(as_text=True)
+    assert yanit.status_code == 200
+    assert "Toplu sonuçlar" in metin
+    assert "<table" in metin and "DINOv2" in metin
