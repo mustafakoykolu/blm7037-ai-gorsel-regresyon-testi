@@ -146,7 +146,8 @@ Tüm yöntemler aynı 64 örnek, aynı bölme ve aynı eşik seçme kuralıyla �
 4. **Test:** eşikler test yarısına uygulanır ve precision, recall, F1, doğruluk ve karışıklık matrisi hesaplanır.
 5. **Naif satır:** "piksel farkı > 0 ise hata" diyen klasik araç da tabloya eklenir.
 6. **Sağlamlık:** bölme 0–9 tohumlarıyla 10 kez tekrarlanır ve F1'in ortalaması ile standart sapması raporlanır.
-7. **Bozulma bazında analiz:** tohum 42 eşikleri 64 örneğin tümüne uygulanır ve her yöntemin hangi bozulmada yanıldığı tabloya yazılır.
+7. **Görülmemiş bozulma:** 2. adımdaki bölme örnek bazındadır, bu yüzden aynı bozulma türü hem kalibrasyonda hem testte bulunabilir. Bunun etkisini ölçmek için her turda bir bozulma türü (4 örnek) tamamen dışarıda bırakılır ve eşik kalan 15 türle seçilir. Eşikten bağımsız AUC de raporlanır.
+8. **Bozulma bazında analiz:** tohum 42 eşikleri 64 örneğin tümüne uygulanır ve her yöntemin hangi bozulmada yanıldığı tabloya yazılır.
 
 ## Kurulum
 
@@ -193,6 +194,7 @@ flask --app magaza/app run           # ayrı bir terminalde açık kalır
 | Her şeyi başlat | `docker compose up -d --build` | `flask --app magaza/app run` |
 | Veriyi yeniden topla | `docker compose exec arac python -m arac.yakala` | `python -m arac.yakala` |
 | Sonuçları yeniden hesapla (~1 dk) | `docker compose exec arac python -m arac.degerlendir` | `python -m arac.degerlendir` |
+| Etiket uyuşmasını hesapla | `docker compose exec arac python -m arac.uyusma` | `python -m arac.uyusma` |
 | Sonuç sayfası | servis olarak hep açık | `python -m arac.sonuc_sayfasi` |
 | Testler | `docker compose exec arac pytest` | `pytest` |
 | Durdur | `docker compose down` | `Ctrl+C` |
@@ -254,6 +256,21 @@ Test yarısı (32 örnek, tohum 42), hata sınıfı. Son sütun 10 farklı bölm
 - **Kesit tercihi önemli:** aynı modeller tam sayfada çalıştırıldığında F1 0.83–0.84'ten 0.74–0.76'ya düşer.
 - **SSIM ara bir yerde kalır:** piksel farkından az, embedding'lerden çok yanlış alarm verir.
 
+### Görülmemiş bozulma türü
+
+Eşik, test edilen bozulma türü hiç görülmeden seçilir. Tablo 64 örneğin tümünü kapsar.
+
+| Yöntem | Precision | Recall | F1 | AUC |
+| --- | --- | --- | --- | --- |
+| Piksel farkı | 0.453 | 0.750 | 0.565 | 0.606 |
+| SSIM | 0.553 | 0.812 | 0.658 | 0.793 |
+| CLIP | 0.757 | 0.875 | 0.812 | 0.948 |
+| DINOv2 | 0.794 | 0.844 | 0.818 | 0.923 |
+| CLIP (tam sayfa) | 0.561 | 0.719 | 0.630 | 0.836 |
+| DINOv2 (tam sayfa) | 0.750 | 0.750 | 0.750 | 0.854 |
+
+> **Nasıl okunur:** F1 ana tablodaki 10 tohum ortalamasından düşükse fark, aynı türün iki yarıda da bulunmasının etkisine işaret eder. Yöntemlerin genel sıralaması korunur: bölge üzerinde çalışan CLIP ve DINOv2 yine öndedir. **AUC**, rastgele bir hatanın rastgele bir kozmetik örnekten yüksek skor alma olasılığıdır; 0,5 rastgele seçim demektir.
+
 ### Skor dağılımı
 
 ![Her yöntem için hata ve kozmetik örneklerin skorları ve seçilen eşik](sonuclar/skor_dagilimi.png)
@@ -304,6 +321,7 @@ Aynı tablo Markdown olarak [sonuclar/ozet.md](sonuclar/ozet.md) dosyasındadır
 │   ├── yakala.py               # Selenium, ekran görüntüsü, gürültü kontrolü, veri toplama
 │   ├── yontemler.py            # piksel, SSIM, CLIP, DINOv2, değişen bölge, fark kutuları
 │   ├── degerlendir.py          # skorlar, eşik seçimi, P/R/F1, 10 tohum, bozulma bazında analiz
+│   ├── uyusma.py               # etiketleyiciler arası uyuşma oranı ve Fleiss kappa
 │   ├── raporla.py              # ozet.md tabloları ve üç grafik
 │   ├── sonuc_sayfasi.py        # sonuç sayfası (Flask, :8000)
 │   ├── modelleri_indir.py      # imaj kurulurken modelleri indirir
@@ -311,6 +329,7 @@ Aynı tablo Markdown olarak [sonuclar/ozet.md](sonuclar/ozet.md) dosyasındadır
 │   └── Dockerfile
 ├── veri/
 │   ├── etiketler.csv           # sayfa, bozulma, etiket, gerekce (64 satır)
+│   ├── etiketle.html           # bağımsız etiketleme formu (tarayıcıda açılır)
 │   └── goruntuler/             # <sayfa>__temiz.png ve <sayfa>__<bozulma>.png (68 PNG)
 ├── sonuclar/                   # skorlar, eşikler, metrikler, özet, ortam, grafikler
 ├── tests/                      # pytest
@@ -339,6 +358,8 @@ Kod, her kişinin kendi dosyasını sunumda satır satır anlatabileceği kadar 
 | `arac/degerlendir.py` | `skorlari_hesapla` | 64 örnek × 6 skor → `skorlar.csv` |
 | | `esik_sec` | Kalibrasyon F1'ini en yüksek yapan eşik; eşitlikte büyük olan |
 | | `bol`, `tek_bolme` | Tabakalı 32/32 bölme ve bir tohum için eşik + metrikler |
+| | `gorulmemis_bozulma` | Bir bozulma türünü dışarıda bırakarak F1 ve eşiksiz AUC |
+| `arac/uyusma.py` | `uyusma_hesapla` | Üç kişinin etiketlerinden uyuşma oranı ve kappa |
 | `arac/raporla.py` | `ozet_yaz`, `grafikleri_ciz` | `ozet.md` ve üç PNG grafik |
 | `arac/sonuc_sayfasi.py` | `ekranlari_al`, `canli_karsilastir` | Canlı çekim, skorlar ve eşiklerle karar |
 
@@ -349,7 +370,7 @@ Kod, her kişinin kendi dosyasını sunumda satır satır anlatabileceği kadar 
 | `veri/goruntuler/*.png` | 4 temiz ve 64 bozuk ekran görüntüsü, 1280 × 1000 |
 | `sonuclar/skorlar.csv` | `sayfa, bozulma, etiket, piksel, ssim, clip, dino, clip_tam, dino_tam` |
 | `sonuclar/esikler.json` | Tohum 42 ile seçilen eşikler; canlı demo da bunları kullanır |
-| `sonuclar/metrikler.json` | Her yöntem için P/R/F1, doğruluk, karışıklık matrisi, 10 tohumun F1'leri ve bozulma bazında yanlışlar |
+| `sonuclar/metrikler.json` | Her yöntem için P/R/F1, doğruluk, karışıklık matrisi, 10 tohumun F1'leri, görülmemiş bozulma sonuçları ve bozulma bazında yanlışlar |
 | `sonuclar/ozet.md` | Rapora kopyalanacak Markdown tabloları |
 | `sonuclar/ortam.json` | Python, paket ve Chrome sürümleri, model adları, tohumlar, tarih |
 | `sonuclar/gurultu.json` | Gürültü kontrolünün sonucu |
@@ -363,9 +384,10 @@ Kod, her kişinin kendi dosyasını sunumda satır satır anlatabileceği kadar 
 | `tests/test_magaza.py` | 4 sayfa 200 döner; 16 bozulmanın her biri `<body>` sınıfını ekler; `gorsel_kirik` görsel adresini bozar; bilinmeyen bozulma 400 döner; `etiketler.csv` 64 satır, 32 hata, 32 kozmetik |
 | `tests/test_yontemler.py` | Aynı görüntüde skorlar 0; boyanan karede piksel ve SSIM > 0; değişen bölge kareyi kapsar ve en az 224 × 224; fark kutusu çizilir; CLIP/DINOv2 mesafeleri > 0 (modeller yoksa atlanır) |
 | `tests/test_degerlendir.py` | Mükemmel ayrılan veride F1 = 1; eşitlikte büyük eşik; bölme 32/32 ve tabakalı; aynı tohum aynı bölme; sonuç sayfası 200 döner |
+| `tests/test_uyusma.py` | Tam uyuşma, tek uyuşmazlık (kappa elle hesaplandı) ve eksik etikette durma |
 | `tests/test_gurultu.py` | Selenium ile her sayfanın 3 çekimi birebir aynı (Selenium yoksa atlanır) |
 
-Docker'da `docker compose exec arac pytest` ile 82 testin tamamı çalışır ve geçer.
+Docker'da `docker compose exec arac pytest` ile 86 testin tamamı çalışır.
 
 ## Tekrarlanabilirlik
 
@@ -389,7 +411,8 @@ Docker'da `docker compose exec arac pytest` ile 82 testin tamamı çalışır ve
 - Bozulmalar yapay ve tek bir CSS kuralıdır; gerçek hataların çeşitliliğini tam temsil etmez.
 - Tek mağaza, tek tarayıcı (Chrome) ve tek pencere boyutu kullanılır.
 - 64 örnek küçüktür; 10 tohumlu tekrar bu yüzden raporlanır.
-- Etiketleri araştırmacıların kendisi koyar.
+- Etiketleri araştırmacıların kendisi koyar. Uyuşma `python -m arac.uyusma` ile ölçülür; üç kişinin etiket dosyaları henüz eklenmedi.
+- 64 örnek 16 bozulma türünden gelir ve tam bağımsız değildir; ana bölmede aynı tür iki yarıda da bulunabilir.
 - Embedding yöntemleri bölgeyi bulmak için piksel farkına dayanır.
 - Canlı demonun eşikleri, verinin toplandığı Docker ortamından gelir.
 
