@@ -1,4 +1,6 @@
 .venv/
+.venv-demo/
+.ipynb_checkpoints/
 __pycache__/
 *.pyc
 .pytest_cache/
