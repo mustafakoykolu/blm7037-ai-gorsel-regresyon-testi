@@ -111,7 +111,7 @@ Her sayfada aynı CSS sınıfları vardır: `.ust-menu`, `h1`, `.gorsel`, `.fiya
 | `ust_uste_binme` | hata | `.ana-buton { position: relative; top: -48px }` | Buton metnin üstüne biner |
 | `gorsel_kirik` | hata | şablonda görsel adresi bozulur | Kırık görsel simgesi görünür |
 | `fiyat_okunmaz` | hata | `.fiyat { color: #eeeeee }` | Fiyat arka planla neredeyse aynı renkte |
-| `duzen_bozuk` | hata | `.icerik { width: 35% }` | İçerik dar bir sütuna sıkışır |
+| `duzen_bozuk` | kozmetik | `.icerik { width: 35% }` | İçerik daralır ama her şey okunur ve çalışır |
 | `baslik_kesik` | hata | `h1 { height: 10px; overflow: hidden }` | Başlığın üst yarısı kesilir |
 | `renk_tonu` | kozmetik | `.ana-buton { filter: hue-rotate(20deg) }` | Butonun rengi hafifçe değişir |
 | `kayma_1px` | kozmetik | `.icerik { transform: translateX(1px) }` | Göz fark etmez, pikseller değişir |
@@ -130,7 +130,7 @@ CSS değerleri başlangıç değeridir. Kodlama sırasında her bozulmanın ekra
 - **Kozmetik:** İçerik ve işlev aynı kalır; yalnızca renk tonu, birkaç piksellik konum veya boyut, köşe, gölge ya da yazı kalınlığı değişir.
 - **Pozitif sınıf** hatadır. P/R/F1 hep “hata” sınıfı için hesaplanır.
 
-`etiketler.csv` sütunları: `sayfa, bozulma, etiket, gerekce`. 64 satırın 32’si hata, 32’si kozmetiktir. Üç kişi 64 örneği birbirinden bağımsız etiketler ve uyuşma oranı rapora yazılır. Uyuşmayan örnek çoğunluk oyuyla karara bağlanır.
+`etiketler.csv` sütunları: `sayfa, bozulma, etiket, gerekce`. 64 satırın 28’i hata, 36’sı kozmetiktir. Üç kişi 64 örneği bir toplantıda birlikte etiketler; etiketler ortak karardır, bu yüzden uyuşma oranı hesaplanmaz.
 
 ## Ekran görüntüsü ve gürültü kontrolü
 
@@ -228,8 +228,8 @@ Demo tek bir sayfadan yürür: `http://localhost:8000`. Sayfanın üst yarısı 
 **Canlı demo akışı (yaklaşık 3 dakika)**
 
 1. `docker compose up -d` ile üç servis açılır. Bu adım sunumdan önce yapılır.
-2. Mağaza gösterilir: `localhost:5000/urun/1`, ardından aynı sayfa `?bozulma=buton_yok` ve `?bozulma=renk_tonu` ile.
-3. Sonuç sayfasında önce ürün detayı + `renk_tonu` karşılaştırılır. İsteğe bağlı olarak `localhost:7900` sekmesinde Selenium’un sayfayı açması izlenir. Beklenen sonuç: piksel farkı HATA der (yanlış alarm), embedding yöntemleri KOZMETİK der.
+2. Mağaza gösterilir: `localhost:5000/urun/1`, ardından aynı sayfa `?bozulma=buton_yok` ve `?bozulma=arka_plan_tonu` ile.
+3. Sonuç sayfasında önce ürün detayı + `arka_plan_tonu` karşılaştırılır. İsteğe bağlı olarak `localhost:7900` sekmesinde Selenium’un sayfayı açması izlenir. Beklenen sonuç: piksel farkı HATA der (yanlış alarm), embedding yöntemleri KOZMETİK der.
 4. Ardından aynı sayfa + `buton_yok`: dört yöntem de HATA der.
 5. Alt yarıya inilir: tablo ve grafiklerle “64 örnekte genel tablo böyle” denir.
 
@@ -296,7 +296,7 @@ Araç bitti sayılmadan önce otomatik testler geçmeli ve sayfaların ekran gö
 
 | Dosya | Ne test eder |
 | --- | --- |
-| `test_magaza.py` | 4 sayfa 200 döner; 16 bozulmanın her biri `<body>` sınıfını ekler; bilinmeyen bozulma 400 döner; `etiketler.csv` 64 satırdır, 32 hata ve 32 kozmetik içerir ve her bozulma mağazada tanımlıdır |
+| `test_magaza.py` | 4 sayfa 200 döner; 16 bozulmanın her biri `<body>` sınıfını ekler; bilinmeyen bozulma 400 döner; `etiketler.csv` 64 satırdır, 28 hata ve 36 kozmetik içerir ve her bozulma mağazada tanımlıdır |
 | `test_yontemler.py` | Aynı iki görüntüde dört skor 0’dır; küçük bir kare boyandığında piksel ve SSIM skorları 0’dan büyüktür; `degisen_bolge` boyanan kareyi kapsar ve en az 224 × 224’tür; `fark_kutulari` en az bir kutu çizer. CLIP ve DINOv2 testleri modeller yüklü değilse atlanır |
 | `test_degerlendir.py` | Elle hazırlanmış küçük bir veriyle: eşik seçimi mükemmel ayrılan veride F1 = 1 verir; eşitlikte büyük eşik seçilir; bölme 32/32 ve tabakalıdır; aynı tohum aynı bölmeyi verir. Sonuç sayfası Flask test istemcisiyle 200 döner ve tabloyu içerir |
 | `test_gurultu.py` | Selenium ile her sayfanın 3 çekimi birebir aynıdır |
@@ -361,7 +361,7 @@ Kodu Claude Code yazar; iş yine de dosya bazında üç kişiye bölünür. Her 
 | Rapor bölümleri | Problem ve araştırma sorusu, ilgili çalışmalar, veri ve etiketleme | Yöntem ve deney düzeneği, tekrarlanabilirlik | Metrikler, bulgular, geçerliliğe tehditler, sonuç |
 | Sunumda anlattığı | Problem, mağaza, bozulmalar, etiket kuralları | Selenium, gürültü kontrolü, dört yöntem | Canlı demo, sonuç tablosu ve grafikler |
 
-Etiketleme üç kişinin ortak işidir: her biri 64 örneği bağımsız etiketler, uyuşma oranı rapora girer. Özet, AI kullanım beyanı ve kaynakça birlikte yazılır.
+Etiketleme üç kişinin ortak işidir: 64 örneği bir toplantıda birlikte etiketler. Özet, AI kullanım beyanı ve kaynakça birlikte yazılır.
 
 ## Rapor taslağı
 
@@ -371,7 +371,7 @@ Rapor 5–10 sayfa olur ve yönergedeki yapıyı izler. Rapor bu tek promptun i�
 2. **Problem ve araştırma sorusu:** yanlış alarm sorunu, soru ve hipotez.
 3. **İlgili çalışmalar:** görsel GUI testi, görüntü benzerliği ölçütleri (SSIM, öğrenilmiş benzerlik), görsel embedding modelleri.
 4. **Yöntem ve deney düzeneği:** mağaza, yakalama ayarları, dört yöntem, değişen bölge tercihi, Docker ortamı.
-5. **Veriler ve metrikler:** bozulma kataloğu, etiket kuralları, etiketleyiciler arası uyuşma, bölme, eşik kuralı, P/R/F1.
+5. **Veriler ve metrikler:** bozulma kataloğu, etiket kuralları, ortak etiketleme, bölme, eşik kuralı, P/R/F1.
 6. **Bulgular:** ana tablo, 10 tohum tablosu, üç grafik, bozulma bazında hatalar, tam sayfa ve kesit karşılaştırması.
 7. **Geçerliliğe tehditler:** yapay bozulmalar gerçek hataları tam temsil etmez; tek mağaza ve tek tarayıcı; 64 örnek küçüktür; etiketleri araştırmacıların kendisi koyar; embedding yöntemleri bölge için piksel farkına dayanır; canlı demo eşikleri veri toplandığı ortamdan gelir.
 8. **Sonuç ve gelecek çalışmalar.**

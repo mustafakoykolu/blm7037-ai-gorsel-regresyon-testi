@@ -41,8 +41,8 @@ def test_etiketler_dosyasi():
     satirlar = ayarlar.etiketleri_oku()
     assert len(satirlar) == 64
     etiketler = [s["etiket"] for s in satirlar]
-    assert etiketler.count("hata") == 32
-    assert etiketler.count("kozmetik") == 32
+    assert etiketler.count("hata") == 28
+    assert etiketler.count("kozmetik") == 36
     for s in satirlar:
         assert BOZULMALAR[s["bozulma"]] == s["etiket"]
         assert s["gerekce"]

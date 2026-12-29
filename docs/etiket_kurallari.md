@@ -5,7 +5,7 @@ Her örnek, bir sayfanın temiz hâli ile bir bozulma uygulanmış hâlinin kar�
 ## Sınıflar
 
 - **Hata:** Kullanıcının bir işlemi yapmasını engelleyen, bilgiyi okunmaz kılan ya da öğeleri üst üste bindiren veya kaybettiren her fark.
-- **Kozmetik:** İçerik ve işlev aynı kalır; yalnızca renk tonu, birkaç piksellik konum veya boyut, köşe, gölge ya da yazı kalınlığı değişir.
+- **Kozmetik:** İçerik ve işlev aynı kalır; yalnızca renk tonu, birkaç piksellik konum veya boyut, köşe, gölge ya da yazı kalınlığı değişir. Yerleşim değişse bile bütün öğeler görünür, okunur ve çalışır kalıyorsa fark yine kozmetiktir (ör. `duzen_bozuk`).
 - **Pozitif sınıf** hatadır. Precision, recall ve F1 hep "hata" sınıfı için hesaplanır.
 
 ## Nasıl etiketlenir
@@ -17,13 +17,12 @@ Her örnek, bir sayfanın temiz hâli ile bir bozulma uygulanmış hâlinin kar�
 
 ## Dosya biçimi
 
-`veri/etiketler.csv` sütunları: `sayfa, bozulma, etiket, gerekce`. 4 sayfa × 16 bozulma = 64 satır; 32'si hata, 32'si kozmetiktir.
+`veri/etiketler.csv` sütunları: `sayfa, bozulma, etiket, gerekce`. 4 sayfa × 16 bozulma = 64 satır; 28'i hata, 36'sı kozmetiktir.
 
-## Etiketleyiciler arası uyuşma
+## Etiketlemenin yapılışı
 
-Üç ekip üyesi 64 örneği birbirinden bağımsız etiketler. Uyuşma oranı (üçünün aynı etiketi verdiği örneklerin oranı) rapora yazılır. Uyuşmayan örnek çoğunluk oyuyla karara bağlanır.
+Üç ekip üyesi 64 örneği çevrim içi bir toplantıda birlikte değerlendirdi ve her örnek için ortak karar verdi. `veri/etiketler.csv` bu kararları içerir.
 
-1. Her kişi `veri/etiketle.html` dosyasını kendi tarayıcısında açar ve diğerlerine danışmadan 64 örneği etiketler. Örnekler rastgele sırayla gelir, bozulma adı ekranda yazmaz.
-2. İnen üç CSV `veri/etiketleme/` klasörüne konur.
-3. `python -m arac.uyusma` uyuşma oranını ve Fleiss kappa'yı hesaplar, `sonuclar/uyusma.json` dosyasına yazar.
-4. Çoğunluk oyu `veri/etiketler.csv` ile farklıysa etiket düzeltilir ve `python -m arac.degerlendir` yeniden çalıştırılır.
+- İlk etiketlerden yalnızca `duzen_bozuk` değişti (4 örnek, hata → kozmetik): sayfa daralıyor ama yukarıdaki üç sorunun cevabı da "evet".
+- Etiketler bağımsız verilmediği için uyuşma oranı ve Fleiss kappa hesaplanmadı. Raporda bu, sınırlılık olarak yazılır.
+- Bağımsız etiketleme ileride yapılırsa: her kişi `veri/etiketle.html` formunu kendi bilgisayarında doldurur, üç CSV `veri/etiketleme/` klasörüne konur ve `python -m arac.uyusma` çalıştırılır.

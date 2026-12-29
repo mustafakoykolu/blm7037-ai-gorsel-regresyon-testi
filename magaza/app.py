@@ -12,7 +12,7 @@ BOZULMALAR = {
     "ust_uste_binme": "hata",
     "gorsel_kirik": "hata",
     "fiyat_okunmaz": "hata",
-    "duzen_bozuk": "hata",
+    "duzen_bozuk": "kozmetik",
     "baslik_kesik": "hata",
     "renk_tonu": "kozmetik",
     "kayma_1px": "kozmetik",
