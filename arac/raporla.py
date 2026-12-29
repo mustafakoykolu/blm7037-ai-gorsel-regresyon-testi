@@ -9,8 +9,8 @@ plt.switch_backend("Agg")
 RENKLER = {"hata": "#b8432f", "kozmetik": "#3a6ea5"}  # her grafikte aynı iki renk
 
 
-def ozet_yaz(metrikler, bozulma_bazinda):
-    """Rapora kopyalanacak Markdown tabloları: ana tablo ve bozulma bazında yanlış sayıları."""
+def ozet_yaz(metrikler, gorulmemis, bozulma_bazinda):
+    """Rapora kopyalanacak Markdown tabloları: ana tablo, görülmemiş bozulma ve bozulma bazında yanlış sayıları."""
     yontem_adlari = list(bozulma_bazinda[0]["yanlis"])
     tohum, tekrar = ayarlar.TOHUM, len(ayarlar.TEKRAR_TOHUMLARI)
     satirlar = [
@@ -24,6 +24,15 @@ def ozet_yaz(metrikler, bozulma_bazinda):
             f"| {ad} | {m['precision']:.3f} | {m['recall']:.3f} | {m['f1']:.3f} | "
             f"{m['dogruluk']:.3f} | {m['f1_ort']:.3f} ± {m['f1_std']:.3f} |"
         )
+    satirlar += [
+        "",
+        "## Görülmemiş bozulma türü (eşik diğer 15 türle seçildi, 64 örnek)",
+        "",
+        "| Yöntem | Precision | Recall | F1 | AUC |",
+        "| --- | --- | --- | --- | --- |",
+    ]
+    for ad, m in gorulmemis.items():
+        satirlar.append(f"| {ad} | {m['precision']:.3f} | {m['recall']:.3f} | {m['f1']:.3f} | {m['auc']:.3f} |")
     satirlar += [
         "",
         f"## Bozulma bazında yanlış sayısı (tohum {tohum} eşikleri, 4 sayfa üzerinden)",

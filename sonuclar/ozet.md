@@ -10,6 +10,17 @@
 | DINOv2 (tam sayfa) | 0.667 | 0.875 | 0.757 | 0.719 | 0.792 ± 0.080 |
 | Naif (piksel > 0) | 0.500 | 1.000 | 0.667 | 0.500 | 0.667 ± 0.000 |
 
+## Görülmemiş bozulma türü (eşik diğer 15 türle seçildi, 64 örnek)
+
+| Yöntem | Precision | Recall | F1 | AUC |
+| --- | --- | --- | --- | --- |
+| Piksel farkı | 0.453 | 0.750 | 0.565 | 0.606 |
+| SSIM | 0.553 | 0.812 | 0.658 | 0.793 |
+| CLIP | 0.757 | 0.875 | 0.812 | 0.948 |
+| DINOv2 | 0.794 | 0.844 | 0.818 | 0.923 |
+| CLIP (tam sayfa) | 0.561 | 0.719 | 0.630 | 0.836 |
+| DINOv2 (tam sayfa) | 0.750 | 0.750 | 0.750 | 0.854 |
+
 ## Bozulma bazında yanlış sayısı (tohum 42 eşikleri, 4 sayfa üzerinden)
 
 | Bozulma | Etiket | Piksel farkı | SSIM | CLIP | DINOv2 | CLIP (tam sayfa) | DINOv2 (tam sayfa) |

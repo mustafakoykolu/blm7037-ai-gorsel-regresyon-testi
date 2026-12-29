@@ -7,7 +7,7 @@ from datetime import datetime
 from importlib.metadata import version
 
 import numpy as np
-from sklearn.metrics import accuracy_score, confusion_matrix, f1_score, precision_score, recall_score
+from sklearn.metrics import accuracy_score, confusion_matrix, f1_score, precision_score, recall_score, roc_auc_score
 from sklearn.model_selection import train_test_split
 
 from arac import ayarlar, raporla, yontemler
@@ -74,6 +74,18 @@ def tek_bolme(skor, y, tohum):
     return esikler, metrikler
 
 
+def gorulmemis_bozulma(skor, y, bozulma):
+    """Her turda bir bozulma türünü dışarıda bırakır, eşiği kalan türlerle seçer; 64 örneğin metriklerini ve AUC'yi döndürür."""
+    sonuc = {}
+    for ad in YONTEMLER:
+        tahmin = np.zeros(len(y), dtype=int)
+        for tur in np.unique(bozulma):
+            disarida = bozulma == tur
+            tahmin[disarida] = skor[ad][disarida] > esik_sec(skor[ad][~disarida], y[~disarida])
+        sonuc[ad] = {**olc(y, tahmin), "auc": float(roc_auc_score(y, skor[ad]))}
+    return sonuc
+
+
 def ortam_bilgisi():
     paketler = ["numpy", "scikit-image", "opencv-python-headless", "scikit-learn", "torch", "transformers", "selenium"]
     gurultu = json.loads((ayarlar.SONUC_KLASORU / "gurultu.json").read_text(encoding="utf-8"))
@@ -104,6 +116,8 @@ def degerlendir():
         f1ler = [t[ad]["f1"] for t in tekrarlar]
         metrikler[ad].update(f1_ort=float(np.mean(f1ler)), f1_std=float(np.std(f1ler)), f1_tohumlar=f1ler)
 
+    gorulmemis = gorulmemis_bozulma(skor, y, np.array([s["bozulma"] for s in satirlar]))
+
     # Bozulma bazında: tohum 42 eşikleriyle her yöntemin 4 sayfadan kaçında yanıldığı.
     bozulmalar = {}
     for i, s in enumerate(satirlar):
@@ -120,11 +134,12 @@ def degerlendir():
             "tohum": ayarlar.TOHUM,
             "tekrar_tohumlari": list(ayarlar.TEKRAR_TOHUMLARI),
             "yontemler": metrikler,
+            "gorulmemis_bozulma": gorulmemis,
             "bozulma_bazinda": bozulma_bazinda,
         },
     )
     json_yaz("ortam.json", ortam_bilgisi())
-    raporla.ozet_yaz(metrikler, bozulma_bazinda)
+    raporla.ozet_yaz(metrikler, gorulmemis, bozulma_bazinda)
     raporla.grafikleri_ciz(metrikler, skor, y, esikler)
     print((ayarlar.SONUC_KLASORU / "ozet.md").read_text(encoding="utf-8"))
 
