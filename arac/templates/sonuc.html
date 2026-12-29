@@ -76,6 +76,23 @@
       {% endfor %}
     </table>
 
+    {% if metrikler.gorulmemis_bozulma %}
+    <h3>Görülmemiş bozulma türü</h3>
+    <p class="aciklama">Her turda bir bozulma türü tamamen dışarıda bırakıldı, eşik kalan 15 türle seçildi. AUC eşikten bağımsızdır; 0,5 rastgele seçim demektir.</p>
+    <table>
+      <tr><th>Yöntem</th><th class="sayi">Precision</th><th class="sayi">Recall</th><th class="sayi">F1</th><th class="sayi">AUC</th></tr>
+      {% for ad, m in metrikler.gorulmemis_bozulma.items() %}
+      <tr>
+        <td>{{ ad }}</td>
+        <td class="sayi">{{ "%.3f"|format(m.precision) }}</td>
+        <td class="sayi">{{ "%.3f"|format(m.recall) }}</td>
+        <td class="sayi">{{ "%.3f"|format(m.f1) }}</td>
+        <td class="sayi">{{ "%.3f"|format(m.auc) }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% endif %}
+
     <div class="grafikler">
       <h3>Skor dağılımı ve eşikler</h3>
       <img src="/sonuclar/skor_dagilimi.png" alt="Her yöntem için hata ve kozmetik örneklerin skor dağılımı">

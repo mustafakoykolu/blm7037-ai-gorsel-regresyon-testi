@@ -35,6 +35,16 @@ def test_ayni_tohum_ayni_bolme():
     assert not np.array_equal(degerlendir.bol(y, 7)[0], degerlendir.bol(y, 8)[0])
 
 
+def test_gorulmemis_bozulmada_tur_disarida_kalir():
+    # "c" türü dışarıdayken eşik 0.5 olur ve c'nin hataları kaçar; c eşik seçimine karışsaydı F1 1 olurdu.
+    bozulma = np.repeat(["a", "b", "c"], 2)
+    y = np.array([0, 0, 1, 1, 1, 1])
+    skor = dict.fromkeys(degerlendir.YONTEMLER, np.array([0.1, 0.2, 0.8, 0.9, 0.3, 0.4]))
+    sonuc = degerlendir.gorulmemis_bozulma(skor, y, bozulma)["SSIM"]
+    assert sonuc["karisiklik"][1] == [2, 2]
+    assert sonuc["auc"] == 1
+
+
 def test_sonuc_sayfasi_acilir():
     from arac.sonuc_sayfasi import app
 
