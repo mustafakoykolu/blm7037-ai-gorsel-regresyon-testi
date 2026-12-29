@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!-- Bağımsız etiketleme: dosyayı tarayıcıda açın, 64 örneği etiketleyin, inen CSV'yi veri/etiketleme/ içine koyun. -->
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Etiketleme</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 20px auto; max-width: 1500px; padding: 0 20px; color: #222; }
+  .cift { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  figure { margin: 0; } img { width: 100%; border: 1px solid #bbb; }
+  button, input { font: inherit; padding: 8px 18px; margin-right: 8px; }
+  button.secili { background: #222; color: #fff; }
+</style>
+</head>
+<body>
+<p><label>Adınız: <input id="ad"></label> <b id="durum"></b></p>
+<p>Kullanıcı işlemi hâlâ yapabiliyor mu? Bütün metin ve fiyatlar okunuyor mu? Hiçbir öğe kaybolmamış ya da üst üste binmemiş mi?
+  Birinin cevabı "hayır" ise <b>hata</b>, hepsi "evet" ise <b>kozmetik</b>. Büyütmek için görsele tıklayın.</p>
+<p><button id="hata">Hata</button><button id="kozmetik">Kozmetik</button><button id="geri">Geri</button>
+  <button id="ileri">İleri</button><button id="indir">CSV indir</button></p>
+<div class="cift">
+  <figure><figcaption>Temiz</figcaption><a id="ta" target="_blank"><img id="t" alt="Temiz sayfa"></a></figure>
+  <figure><figcaption>Değişmiş</figcaption><a id="ba" target="_blank"><img id="b" alt="Değişmiş sayfa"></a></figure>
+</div>
+<script>
+const ORNEKLER = [["anasayfa", "buton_yok"], ["anasayfa", "menu_yok"], ["anasayfa", "metin_tasmasi"], ["anasayfa", "ust_uste_binme"], ["anasayfa", "gorsel_kirik"], ["anasayfa", "fiyat_okunmaz"], ["anasayfa", "duzen_bozuk"], ["anasayfa", "baslik_kesik"], ["anasayfa", "renk_tonu"], ["anasayfa", "kayma_1px"], ["anasayfa", "kose_yuvarlama"], ["anasayfa", "golge"], ["anasayfa", "harf_araligi"], ["anasayfa", "kalin_baslik"], ["anasayfa", "dolgu"], ["anasayfa", "arka_plan_tonu"], ["urunler", "buton_yok"], ["urunler", "menu_yok"], ["urunler", "metin_tasmasi"], ["urunler", "ust_uste_binme"], ["urunler", "gorsel_kirik"], ["urunler", "fiyat_okunmaz"], ["urunler", "duzen_bozuk"], ["urunler", "baslik_kesik"], ["urunler", "renk_tonu"], ["urunler", "kayma_1px"], ["urunler", "kose_yuvarlama"], ["urunler", "golge"], ["urunler", "harf_araligi"], ["urunler", "kalin_baslik"], ["urunler", "dolgu"], ["urunler", "arka_plan_tonu"], ["urun", "buton_yok"], ["urun", "menu_yok"], ["urun", "metin_tasmasi"], ["urun", "ust_uste_binme"], ["urun", "gorsel_kirik"], ["urun", "fiyat_okunmaz"], ["urun", "duzen_bozuk"], ["urun", "baslik_kesik"], ["urun", "renk_tonu"], ["urun", "kayma_1px"], ["urun", "kose_yuvarlama"], ["urun", "golge"], ["urun", "harf_araligi"], ["urun", "kalin_baslik"], ["urun", "dolgu"], ["urun", "arka_plan_tonu"], ["sepet", "buton_yok"], ["sepet", "menu_yok"], ["sepet", "metin_tasmasi"], ["sepet", "ust_uste_binme"], ["sepet", "gorsel_kirik"], ["sepet", "fiyat_okunmaz"], ["sepet", "duzen_bozuk"], ["sepet", "baslik_kesik"], ["sepet", "renk_tonu"], ["sepet", "kayma_1px"], ["sepet", "kose_yuvarlama"], ["sepet", "golge"], ["sepet", "harf_araligi"], ["sepet", "kalin_baslik"], ["sepet", "dolgu"], ["sepet", "arka_plan_tonu"]];
+const bul = (id) => document.getElementById(id);
+let kayit = { sira: null, etiket: {}, ad: "", i: 0 };
+try { kayit = JSON.parse(localStorage.getItem("etiketleme")) || kayit; } catch (e) {}
+if (!kayit.sira) {  // her kişi farklı, rastgele bir sırayla etiketler
+  kayit.sira = ORNEKLER.map((_, i) => i);
+  for (let i = kayit.sira.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [kayit.sira[i], kayit.sira[j]] = [kayit.sira[j], kayit.sira[i]];
+  }
+}
+function ciz() {
+  const n = kayit.sira[kayit.i], [sayfa, bozulma] = ORNEKLER[n];
+  for (const [id, ad] of [["t", "temiz"], ["b", bozulma]])
+    bul(id).src = bul(id + "a").href = `goruntuler/${sayfa}__${ad}.png`;
+  for (const e of ["hata", "kozmetik"]) bul(e).className = kayit.etiket[n] === e ? "secili" : "";
+  bul("durum").textContent = `Örnek ${kayit.i + 1}/64, etiketlenen ${Object.keys(kayit.etiket).length}`;
+  try { localStorage.setItem("etiketleme", JSON.stringify(kayit)); } catch (e) {}
+}
+function git(adim) { kayit.i = Math.min(Math.max(kayit.i + adim, 0), 63); ciz(); }
+for (const e of ["hata", "kozmetik"]) bul(e).onclick = () => { kayit.etiket[kayit.sira[kayit.i]] = e; git(1); };
+bul("geri").onclick = () => git(-1);
+bul("ileri").onclick = () => git(1);
+bul("ad").value = kayit.ad;
+bul("ad").oninput = (o) => { kayit.ad = o.target.value.trim(); ciz(); };
+bul("indir").onclick = () => {
+  const eksik = 64 - Object.keys(kayit.etiket).length;
+  if (eksik || !kayit.ad) { bul("durum").textContent = eksik ? `${eksik} örnek eksik.` : "Önce adınızı yazın."; return; }
+  const satirlar = ORNEKLER.map(([s, b], i) => `${s},${b},${kayit.etiket[i]}`);
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([["sayfa,bozulma,etiket", ...satirlar].join("\n") + "\n"], { type: "text/csv" }));
+  a.download = kayit.ad.replace(/[^\p{L}\d]+/gu, "_") + ".csv";
+  a.click();
+};
+ciz();
+</script>
+</body>
+</html>

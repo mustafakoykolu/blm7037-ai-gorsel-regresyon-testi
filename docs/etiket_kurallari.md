@@ -22,3 +22,8 @@ Her örnek, bir sayfanın temiz hâli ile bir bozulma uygulanmış hâlinin kar�
 ## Etiketleyiciler arası uyuşma
 
 Üç ekip üyesi 64 örneği birbirinden bağımsız etiketler. Uyuşma oranı (üçünün aynı etiketi verdiği örneklerin oranı) rapora yazılır. Uyuşmayan örnek çoğunluk oyuyla karara bağlanır.
+
+1. Her kişi `veri/etiketle.html` dosyasını kendi tarayıcısında açar ve diğerlerine danışmadan 64 örneği etiketler. Örnekler rastgele sırayla gelir, bozulma adı ekranda yazmaz.
+2. İnen üç CSV `veri/etiketleme/` klasörüne konur.
+3. `python -m arac.uyusma` uyuşma oranını ve Fleiss kappa'yı hesaplar, `sonuclar/uyusma.json` dosyasına yazar.
+4. Çoğunluk oyu `veri/etiketler.csv` ile farklıysa etiket düzeltilir ve `python -m arac.degerlendir` yeniden çalıştırılır.
