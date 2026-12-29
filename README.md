@@ -4,7 +4,7 @@
 
 ![Temiz sayfa, butonu kaybolmuş bozuk sayfa ve fark kutuları](docs/gorseller/kapak.png)
 
-> **Kısa sonuç:** Değişen bölge üzerinde çalışan CLIP ve DINOv2 en yüksek F1'i verir (0.833 ve 0.842). Piksel farkı 16 kozmetik test örneğinin 13'ünde yanlış alarm verir (F1 0.711). "Her fark hatadır" diyen naif araç ise hepsinde yanlış alarm verir (precision 0.500).
+> **Kısa sonuç:** Değişen bölge üzerinde çalışan CLIP ve DINOv2 en yüksek F1'i verir (0.824 ve 0.848). Piksel farkı 18 kozmetik test örneğinin 17'sinde yanlış alarm verir ve F1'i (0.591), "her fark hatadır" diyen naif aracın bile (0.609) altında kalır.
 
 ## İçindekiler
 
@@ -32,7 +32,7 @@ Görsel regresyon testi, bir sayfanın yeni sürümünün ekran görüntüsünü
 | --- | --- |
 | **Araştırma sorusu** | Piksel farkı, SSIM, CLIP (ViT-B/32) ve DINOv2 (small), anlamlı arayüz hatalarını kozmetik farklılıklardan ne kadar doğru ayırır? |
 | **Hipotez** | Piksel farkı (baseline) kozmetik değişikliklerde çok yanlış alarm verir. Embedding yöntemleri (CLIP, DINOv2) aynı recall'da daha yüksek precision ve F1 sağlar. |
-| **Veri** | 4 sayfa × 16 bozulma = 64 örnek; 32 hata, 32 kozmetik |
+| **Veri** | 4 sayfa × 16 bozulma = 64 örnek; 28 hata, 36 kozmetik (etiketleri grup ortak kararla verdi) |
 | **Ölçüt** | Pozitif sınıf "hata". Precision, recall ve F1 hep bu sınıf için hesaplanır. |
 | **Baseline** | Piksel farkı ve hiçbir şey öğrenmeyen "piksel farkı > 0 ise hata" aracı |
 
@@ -90,7 +90,7 @@ Her sayfada aynı CSS sınıfları vardır: `.ust-menu`, `h1`, `.gorsel`, `.fiya
 | `ust_uste_binme` | hata | `.ana-buton { position: relative; top: -48px }` | Buton fiyatın üstüne biner |
 | `gorsel_kirik` | hata | şablonda görsel adresi bozulur | Kırık görsel simgesi görünür |
 | `fiyat_okunmaz` | hata | `.fiyat { color: #eeeeee }` | Fiyat arka planla neredeyse aynı renkte |
-| `duzen_bozuk` | hata | `.icerik { width: 35% }` | İçerik dar bir sütuna sıkışır |
+| `duzen_bozuk` | kozmetik | `.icerik { width: 35% }` | İçerik daralır ama her şey okunur ve çalışır |
 | `baslik_kesik` | hata | `h1 { height: 10px; overflow: hidden }` | Başlığın yalnızca üst kenarı kalır |
 | `renk_tonu` | kozmetik | `.ana-buton { filter: hue-rotate(20deg) }` | Butonun rengi hafifçe değişir |
 | `kayma_1px` | kozmetik | `.icerik { transform: translateX(1px) }` | Göz fark etmez, pikseller değişir |
@@ -105,7 +105,7 @@ Aşağıdaki galeri ürün detayı sayfasındaki 16 bozulmanın tamamını göst
 
 ![Ürün detayı sayfasında 16 bozulma: temiz ve bozuk yan yana](docs/gorseller/bozulma_galerisi.png)
 
-**Etiket kuralı:** Kullanıcının bir işlemi yapmasını engelleyen, bilgiyi okunmaz kılan ya da öğeleri üst üste bindiren veya kaybettiren her fark **hata**dır. İçerik ve işlev aynı kalıp yalnızca renk tonu, birkaç piksellik konum veya boyut, köşe, gölge ya da yazı kalınlığı değişiyorsa fark **kozmetik**tir.
+**Etiket kuralı:** Kullanıcının bir işlemi yapmasını engelleyen, bilgiyi okunmaz kılan ya da öğeleri üst üste bindiren veya kaybettiren her fark **hata**dır. İçerik ve işlev aynı kalıp yalnızca renk tonu, birkaç piksellik konum veya boyut, köşe, gölge ya da yazı kalınlığı değişiyorsa fark **kozmetik**tir. Yerleşim değişse bile bütün öğeler görünür, okunur ve çalışır kalıyorsa fark yine kozmetiktir (ör. `duzen_bozuk`).
 
 ### Kararlı ekran görüntüsü
 
@@ -185,7 +185,7 @@ python -m arac.modelleri_indir       # CLIP ve DINOv2 ağırlıklarını indirir
 flask --app magaza/app run           # ayrı bir terminalde açık kalır
 ```
 
-> Yerel headless Chrome ile Docker'daki Chrome sayfayı birkaç piksel farklı çizebilir. Repodaki görüntüler Docker ortamında alınmıştır. Yerelde `arac.yakala` çalıştırılırsa `veri/goruntuler/` tümüyle yerel görüntülerle değişir. Windows'ta yerel Chrome ile toplanan veride görüntüler Docker'dakinden biraz farklı çıktı ve CLIP'in test F1'i 0.833 yerine 0.857 oldu. İki ortamın görüntüleri hiçbir zaman karıştırılmaz.
+> Yerel headless Chrome ile Docker'daki Chrome sayfayı birkaç piksel farklı çizebilir. Repodaki görüntüler Docker ortamında alınmıştır. Yerelde `arac.yakala` çalıştırılırsa `veri/goruntuler/` tümüyle yerel görüntülerle değişir. Windows'ta yerel Chrome ile toplanan veride görüntüler Docker'dakinden biraz farklı çıktı ve skorlar hafifçe değişti (ilk etiketlerle CLIP'in test F1'i 0.833 yerine 0.857 olmuştu). İki ortamın görüntüleri hiçbir zaman karıştırılmaz.
 
 ## Komutlar
 
@@ -194,8 +194,9 @@ flask --app magaza/app run           # ayrı bir terminalde açık kalır
 | Her şeyi başlat | `docker compose up -d --build` | `flask --app magaza/app run` |
 | Veriyi yeniden topla | `docker compose exec arac python -m arac.yakala` | `python -m arac.yakala` |
 | Sonuçları yeniden hesapla (~1 dk) | `docker compose exec arac python -m arac.degerlendir` | `python -m arac.degerlendir` |
-| Etiket uyuşmasını hesapla | `docker compose exec arac python -m arac.uyusma` | `python -m arac.uyusma` |
+| Etiket uyuşmasını hesapla (isteğe bağlı, üç bağımsız etiket dosyası gerekir) | `docker compose exec arac python -m arac.uyusma` | `python -m arac.uyusma` |
 | Sonuç sayfası | servis olarak hep açık | `python -m arac.sonuc_sayfasi` |
+| Adım adım demo | – | `jupyter lab demo.ipynb` |
 | Testler | `docker compose exec arac pytest` | `pytest` |
 | Durdur | `docker compose down` | `Ctrl+C` |
 
@@ -206,19 +207,38 @@ Komutlar birbirine bağlıdır:
 
 ## Demo
 
-Demo yaklaşık 3 dakika sürer ve tek bir sayfadan yürür.
+Demo iki parçadır: önce **notebook** tek bir örneği adım adım açar, sonra **site** aynı işlemi 64 örnekte gösterir.
+
+### 1. bölüm: tek örnek, uçtan uca (notebook)
+
+[demo.ipynb](demo.ipynb) mağazayı açar, sayfayı bozar, Selenium ile ekran görüntüsü alır, dört skoru hesaplar ve karar verir. Her adımın görseli hemen altındadır. Kodları kopyalamaz, `arac/` içindeki fonksiyonları çağırır; site de aynı fonksiyonları kullanır. Docker gerekmez.
+
+```bash
+python -m venv .venv-demo
+source .venv-demo/Scripts/activate      # Linux/macOS: source .venv-demo/bin/activate
+pip install -r requirements-demo.txt
+python -m arac.modelleri_indir          # yalnızca ilk seferde
+jupyter lab demo.ipynb
+```
+
+- **Adım adım örnek:** `urun` sayfasında `buton_yok`. Dört yöntem de HATA der.
+- **Karşılaştırma örneği:** `arka_plan_tonu`. Piksel farkı bu zararsız değişikliğe kaybolan butondan çok daha yüksek skor verir ve yanlış alarm üretir; diğer üçü KOZMETİK der.
+
+Sunumdan önce notebook bir kez baştan sona çalıştırılmalıdır (**Run > Run All Cells**), böylece modeller ve tarayıcı hazır olur.
+
+### 2. bölüm: bütün örnekler (site)
 
 **1. Hazırlık:** sunumdan önce `docker compose up -d` çalıştırılır.
 
-**2. Mağaza:** http://localhost:5000/urun/1 açılır. Ardından aynı sayfa `?bozulma=buton_yok` ve `?bozulma=renk_tonu` ile gösterilir.
+**2. Mağaza:** http://localhost:5000/urun/1 açılır. Ardından aynı sayfa `?bozulma=buton_yok` ve `?bozulma=arka_plan_tonu` ile gösterilir.
 
-![Aynı sayfa: temiz, buton_yok, renk_tonu](docs/gorseller/demo_magaza.gif)
+![Aynı sayfa: temiz, buton_yok, arka_plan_tonu](docs/gorseller/demo_magaza.gif)
 
-**3. Canlı karşılaştırma, kozmetik örnek:** http://localhost:8000 açılır. Sayfa olarak `urun`, bozulma olarak `renk_tonu` seçilir ve **Karşılaştır**'a basılır. İsterseniz http://localhost:7900 sekmesinde Selenium'un sayfayı açması izlenebilir. Ölçülen sonuç:
+**3. Canlı karşılaştırma, kozmetik örnek:** http://localhost:8000 açılır. Sayfa olarak `urun`, bozulma olarak `arka_plan_tonu` seçilir ve **Karşılaştır**'a basılır. İsterseniz http://localhost:7900 sekmesinde Selenium'un sayfayı açması izlenebilir. Ölçülen sonuç:
 - **Piksel farkı:** HATA (yanlış alarm).
 - **SSIM, CLIP ve DINOv2:** KOZMETİK.
 
-![Sonuç sayfasında renk_tonu için canlı karşılaştırma](docs/gorseller/sonuc_canli.png)
+![Sonuç sayfasında arka_plan_tonu için canlı karşılaştırma](docs/gorseller/sonuc_canli.png)
 
 **4. Canlı karşılaştırma, hata örneği:** aynı sayfa `buton_yok` ile karşılaştırılır. Dört yöntem de **HATA** der ve fark kutusu kaybolan butonun yerini gösterir.
 
@@ -236,24 +256,25 @@ Test yarısı (32 örnek, tohum 42), hata sınıfı. Son sütun 10 farklı bölm
 
 | Yöntem | Precision | Recall | F1 | Doğruluk | F1 (10 tohum) |
 | --- | --- | --- | --- | --- | --- |
-| Piksel farkı | 0.552 | 1.000 | 0.711 | 0.594 | 0.600 ± 0.097 |
-| SSIM | 0.593 | 1.000 | 0.744 | 0.656 | 0.718 ± 0.051 |
-| CLIP | 0.750 | 0.938 | 0.833 | 0.812 | 0.842 ± 0.071 |
-| DINOv2 | 0.727 | 1.000 | 0.842 | 0.812 | 0.845 ± 0.066 |
-| CLIP (tam sayfa) | 0.593 | 1.000 | 0.744 | 0.656 | 0.656 ± 0.133 |
-| DINOv2 (tam sayfa) | 0.667 | 0.875 | 0.757 | 0.719 | 0.792 ± 0.080 |
-| Naif (piksel > 0) | 0.500 | 1.000 | 0.667 | 0.500 | 0.667 ± 0.000 |
+| Piksel farkı | 0.433 | 0.929 | 0.591 | 0.438 | 0.565 ± 0.109 |
+| SSIM | 0.500 | 0.929 | 0.650 | 0.562 | 0.638 ± 0.076 |
+| CLIP | 0.700 | 1.000 | 0.824 | 0.812 | 0.782 ± 0.026 |
+| DINOv2 | 0.737 | 1.000 | 0.848 | 0.844 | 0.789 ± 0.026 |
+| CLIP (tam sayfa) | 0.522 | 0.857 | 0.649 | 0.594 | 0.631 ± 0.090 |
+| DINOv2 (tam sayfa) | 0.750 | 0.857 | 0.800 | 0.812 | 0.717 ± 0.050 |
+| Naif (piksel > 0) | 0.438 | 1.000 | 0.609 | 0.438 | 0.609 ± 0.000 |
 
 > **Nasıl okunur**
 > - **Precision:** yöntemin HATA dediklerinin kaçı gerçekten hata. Düşükse yöntem çok yanlış alarm verir.
 > - **Recall:** gerçek hataların kaçı yakalandı. Düşükse yöntem hata kaçırır.
 > - **F1:** ikisinin harmonik ortalaması. Tek sayıyla karşılaştırma için kullanılır.
 > - **F1 (10 tohum):** tek bir şanslı bölmeye güvenmemek için. Standart sapma büyükse sonuç bölmeye duyarlıdır.
-> - **Naif satır:** bütün farklara HATA der. Recall'u 1, precision'ı 0.5'tir. Yanlış alarm sorununu tek satırda gösterir.
+> - **Naif satır:** bütün farklara HATA der. Recall'u 1'dir, precision'ı ise test yarısındaki hata oranına eşittir (14/32 = 0.438). Yanlış alarm sorununu tek satırda gösterir.
 
 **Bulgular**
-- **Embedding'ler en iyisi:** CLIP ve DINOv2, piksel farkının recall'una yakın kalırken precision'ı 0.55'ten 0.73–0.75'e çıkarır.
-- **Kesit tercihi önemli:** aynı modeller tam sayfada çalıştırıldığında F1 0.83–0.84'ten 0.74–0.76'ya düşer.
+- **Embedding'ler en iyisi:** CLIP ve DINOv2 test yarısındaki 14 hatanın hepsini yakalar ve precision'ı piksel farkının 0.43'ünden 0.70–0.74'e çıkarır.
+- **Piksel farkı naif araçtan iyi değildir:** test F1'i 0.591, naif aracınki 0.609'dur. Eşik seçmek piksel farkını kurtarmaz.
+- **Kesit tercihi önemli:** aynı modeller tam sayfada çalıştırıldığında 10 tohumun F1 ortalaması CLIP'te 0.78'den 0.63'e, DINOv2'de 0.79'dan 0.72'ye düşer.
 - **SSIM ara bir yerde kalır:** piksel farkından az, embedding'lerden çok yanlış alarm verir.
 
 ### Görülmemiş bozulma türü
@@ -262,20 +283,20 @@ Eşik, test edilen bozulma türü hiç görülmeden seçilir. Tablo 64 örneğin
 
 | Yöntem | Precision | Recall | F1 | AUC |
 | --- | --- | --- | --- | --- |
-| Piksel farkı | 0.453 | 0.750 | 0.565 | 0.606 |
-| SSIM | 0.553 | 0.812 | 0.658 | 0.793 |
-| CLIP | 0.757 | 0.875 | 0.812 | 0.948 |
-| DINOv2 | 0.794 | 0.844 | 0.818 | 0.923 |
-| CLIP (tam sayfa) | 0.561 | 0.719 | 0.630 | 0.836 |
-| DINOv2 (tam sayfa) | 0.750 | 0.750 | 0.750 | 0.854 |
+| Piksel farkı | 0.450 | 0.964 | 0.614 | 0.514 |
+| SSIM | 0.468 | 0.786 | 0.587 | 0.688 |
+| CLIP | 0.675 | 0.964 | 0.794 | 0.861 |
+| DINOv2 | 0.686 | 0.857 | 0.762 | 0.846 |
+| CLIP (tam sayfa) | 0.500 | 0.821 | 0.622 | 0.741 |
+| DINOv2 (tam sayfa) | 0.647 | 0.786 | 0.710 | 0.759 |
 
-> **Nasıl okunur:** F1 ana tablodaki 10 tohum ortalamasından düşükse fark, aynı türün iki yarıda da bulunmasının etkisine işaret eder. Yöntemlerin genel sıralaması korunur: bölge üzerinde çalışan CLIP ve DINOv2 yine öndedir. **AUC**, rastgele bir hatanın rastgele bir kozmetik örnekten yüksek skor alma olasılığıdır; 0,5 rastgele seçim demektir.
+> **Nasıl okunur:** F1 ana tablodaki 10 tohum ortalamasından düşükse fark, aynı türün iki yarıda da bulunmasının etkisine işaret eder. Bölge üzerinde çalışan CLIP ve DINOv2 yine öndedir; alt sıralar değişir. 64 örneğin hepsine HATA diyen naif aracın F1'i 0.609'dur: piksel farkı (0.614) onunla aynı düzeyde, SSIM (0.587) altındadır. **AUC**, rastgele bir hatanın rastgele bir kozmetik örnekten yüksek skor alma olasılığıdır; 0,5 rastgele seçim demektir.
 
 ### Skor dağılımı
 
 ![Her yöntem için hata ve kozmetik örneklerin skorları ve seçilen eşik](sonuclar/skor_dagilimi.png)
 
-> **Nasıl okunur:** her nokta bir örnektir; kırmızı noktalar hata, mavi noktalar kozmetik örneklerdir. Dikey eksen logaritmiktir. Kesikli çizgi tohum 42 ile seçilen eşiktir ve çizginin üstü HATA kararıdır. İyi bir yöntemde kırmızı noktalar çizginin üstünde, maviler altında toplanır. Piksel farkında maviler çizginin üstüne taşar, CLIP ve DINOv2'de iki renk belirgin biçimde ayrılır.
+> **Nasıl okunur:** her nokta bir örnektir; kırmızı noktalar hata, mavi noktalar kozmetik örneklerdir. Dikey eksen logaritmiktir. Kesikli çizgi tohum 42 ile seçilen eşiktir ve çizginin üstü HATA kararıdır. İyi bir yöntemde kırmızı noktalar çizginin üstünde, maviler altında toplanır. Piksel farkında maviler çizginin üstüne taşar, CLIP ve DINOv2'de iki renk daha iyi ayrılır; `duzen_bozuk` örnekleri ise orada da eşiğin üstünde kalır.
 
 ### F1 karşılaştırması
 
@@ -292,7 +313,7 @@ Eşik, test edilen bozulma türü hiç görülmeden seçilir. Tablo 64 örneğin
 > - **Sol alt hücre:** kaçırılan hata.
 > - **Köşegen:** doğru kararlar.
 >
-> Piksel farkı 16 kozmetik örneğin 13'ünde alarm verir. CLIP'te bu sayı 5, DINOv2'de 6'dır. CLIP bir hatayı kaçırır.
+> Test yarısında 18 kozmetik ve 14 hata vardır. Piksel farkı 18 kozmetik örneğin 17'sinde alarm verir ve bir hatayı kaçırır. CLIP 6, DINOv2 5 yanlış alarm verir ve ikisi de hata kaçırmaz.
 
 ### Bozulma bazında yanlışlar
 
@@ -301,9 +322,10 @@ Eşik, test edilen bozulma türü hiç görülmeden seçilir. Tablo 64 örneğin
 > **Nasıl okunur:** her hücre, o bozulmanın 4 sayfasından kaçında yöntemin yanıldığını gösterir; renk koyulaştıkça yanlış artar. Hata satırında yanlış, kaçırılan hata demektir. Kozmetik satırında yanlış, yanlış alarm demektir.
 
 Bu tablo "yöntem bu örneği neden kaçırdı?" sorusunu cevaplar:
-- **Piksel farkının yanlış alarmları:** 8 kozmetik bozulmanın 7'sinde dört sayfanın hepsinde alarm verir. `renk_tonu`, `golge` ve `arka_plan_tonu` örneklerinin hiçbirini CLIP ve DINOv2 hata saymaz.
-- **`kayma_1px`:** piksel farkı, SSIM ve CLIP (tam sayfa) dört sayfada da yanılır; kesit kullanan CLIP ve DINOv2 hiç yanılmaz.
-- **`kose_yuvarlama` ve `kalin_baslik`:** embedding'leri en çok zorlayan kozmetik bozulmalardır. Yuvarlanan köşe ya da kalınlaşan başlık küçük bir kesitin görünümünü belirgin biçimde değiştirir.
+- **Piksel farkının yanlış alarmları:** 9 kozmetik bozulmanın 8'inde dört sayfanın hepsinde alarm verir. `renk_tonu`, `golge` ve `arka_plan_tonu` örneklerinin hiçbirini CLIP ve DINOv2 hata saymaz.
+- **`duzen_bozuk`:** altı yöntemin hepsi dört sayfada da yanılır. Sayfa çok değiştiği için yüksek skor alır, ama grup sayfa okunur ve çalışır kaldığı için kozmetik saymıştır. Yöntemler "çok değişti" ile "işlev bozuldu"yu ayıramaz.
+- **`kayma_1px`:** piksel farkı ve SSIM dört, CLIP (tam sayfa) üç sayfada yanılır; kesit kullanan CLIP ve DINOv2 hiç yanılmaz.
+- **`kose_yuvarlama` ve `kalin_baslik`:** `duzen_bozuk` dışında embedding'leri en çok zorlayan kozmetik bozulmalardır. Yuvarlanan köşe ya da kalınlaşan başlık küçük bir kesitin görünümünü belirgin biçimde değiştirir.
 - **`metin_tasmasi`:** DINOv2 (tam sayfa) dört sayfada da kaçırır. Küçültülmüş tam sayfada taşan birkaç harf neredeyse görünmez.
 
 Aynı tablo Markdown olarak [sonuclar/ozet.md](sonuclar/ozet.md) dosyasındadır ve rapora doğrudan kopyalanabilir.
@@ -334,8 +356,9 @@ Aynı tablo Markdown olarak [sonuclar/ozet.md](sonuclar/ozet.md) dosyasındadır
 ├── sonuclar/                   # skorlar, eşikler, metrikler, özet, ortam, grafikler
 ├── tests/                      # pytest
 ├── docs/                       # plan, etiket kuralları, README görselleri
+├── demo.ipynb                  # tek örnekte uçtan uca adım adım demo
 ├── docker-compose.yml
-└── requirements-magaza.txt, requirements-arac.txt
+└── requirements-magaza.txt, requirements-arac.txt, requirements-demo.txt
 ```
 
 Kod, her kişinin kendi dosyasını sunumda satır satır anlatabileceği kadar sadedir:
@@ -381,7 +404,7 @@ Kod, her kişinin kendi dosyasını sunumda satır satır anlatabileceği kadar 
 
 | Dosya | Ne test eder |
 | --- | --- |
-| `tests/test_magaza.py` | 4 sayfa 200 döner; 16 bozulmanın her biri `<body>` sınıfını ekler; `gorsel_kirik` görsel adresini bozar; bilinmeyen bozulma 400 döner; `etiketler.csv` 64 satır, 32 hata, 32 kozmetik |
+| `tests/test_magaza.py` | 4 sayfa 200 döner; 16 bozulmanın her biri `<body>` sınıfını ekler; `gorsel_kirik` görsel adresini bozar; bilinmeyen bozulma 400 döner; `etiketler.csv` 64 satır, 28 hata, 36 kozmetik |
 | `tests/test_yontemler.py` | Aynı görüntüde skorlar 0; boyanan karede piksel ve SSIM > 0; değişen bölge kareyi kapsar ve en az 224 × 224; fark kutusu çizilir; CLIP/DINOv2 mesafeleri > 0 (modeller yoksa atlanır) |
 | `tests/test_degerlendir.py` | Mükemmel ayrılan veride F1 = 1; eşitlikte büyük eşik; bölme 32/32 ve tabakalı; aynı tohum aynı bölme; sonuç sayfası 200 döner |
 | `tests/test_uyusma.py` | Tam uyuşma, tek uyuşmazlık (kappa elle hesaplandı) ve eksik etikette durma |
@@ -411,7 +434,8 @@ Docker'da `docker compose exec arac pytest` ile 86 testin tamamı çalışır.
 - Bozulmalar yapay ve tek bir CSS kuralıdır; gerçek hataların çeşitliliğini tam temsil etmez.
 - Tek mağaza, tek tarayıcı (Chrome) ve tek pencere boyutu kullanılır.
 - 64 örnek küçüktür; 10 tohumlu tekrar bu yüzden raporlanır.
-- Etiketleri araştırmacıların kendisi koyar. Uyuşma `python -m arac.uyusma` ile ölçülür; üç kişinin etiket dosyaları henüz eklenmedi.
+- Etiketleri araştırmacıların kendisi koyar. Üç kişi 64 örneği çevrim içi bir toplantıda birlikte etiketlemiştir. Etiketler bağımsız verilmediği için etiketleyiciler arası uyuşma (kappa) ölçülmemiştir.
+- `duzen_bozuk`, yapay zekâ yardımıyla hazırlanan ilk etiketlerde hataydı; ilk sonuçlar görüldükten sonra grup kararıyla kozmetik oldu. Sonuç bu karara duyarlıdır: ilk etiketlerle test F1'i piksel farkında 0.711, CLIP'te 0.833, DINOv2'de 0.842 idi. CLIP ve DINOv2 iki durumda da öndedir.
 - 64 örnek 16 bozulma türünden gelir ve tam bağımsız değildir; ana bölmede aynı tür iki yarıda da bulunabilir.
 - Embedding yöntemleri bölgeyi bulmak için piksel farkına dayanır.
 - Canlı demonun eşikleri, verinin toplandığı Docker ortamından gelir.
